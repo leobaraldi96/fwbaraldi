@@ -338,6 +338,12 @@ function configureClaudeCommands() {
       body: `Lee \`${skillPathPosix}\` y \`${bootPathPosix}\` y ejecuta inmediatamente la directiva \`/fwb-init\` del Framework Baraldi.\n\n1. Realiza un censo no-invasivo del workspace actual para detectar si es Greenfield (vacío) o In-flight/Legacy.\n2. Utiliza \`AskUserQuestion\` para calibrar en un único paso el **Setup Operativo** (Solo-Pilot vs. Equipo) y el **Perfil de Rigor Operativo** (Lean, Standard, Enterprise, Custom).\n3. Si el usuario pasó argumentos adicionales, tenlos en cuenta: $ARGUMENTS`
     },
     {
+      name: 'fwb-lean',
+      description: 'Activa la Ruta Express de 15 minutos para validar landings, prototipos o MVPs sin burocracia.',
+      argumentHint: '[idea-o-contexto]',
+      body: `Lee \`${skillPathPosix}\`, \`${bootPathPosix}\` y la sección 5 de \`${skillRootPosix}/00_boot/onboarding_and_retrofit.md\`, y ejecuta la **Ruta Express (/fwb-lean)**:\n\n1. Encuadre en 3 preguntas -> \`docs-fwbaraldi/01_Brief_Express.md\`.\n2. Contratos mínimos -> \`docs-fwbaraldi/DESIGN.md\` + \`docs-fwbaraldi/VOICE.md\` (apaga el resto de contratos y ceremonias).\n3. Construcción directa con \`ui-check.js --preflight\`, Tailwind v4+ por defecto, supremacía CSS y \`ui-check.js\` activo.\n\nContexto adicional: $ARGUMENTS`
+    },
+    {
       name: 'fwb-etapa',
       description: 'Activa directamente una etapa metodológica (1 a 8) del Framework Baraldi.',
       argumentHint: '[1-8]',
@@ -634,7 +640,7 @@ Opciones:
     console.log(chalk.green('✓ [Claude Code] Reglas globales vinculadas en: ') + chalk.cyan(claudeMdFile));
 
     const claudeCmdsDir = configureClaudeCommands();
-    console.log(chalk.green('✓ [Claude Code] 8 comandos /fwb-* instalados en: ') + chalk.cyan(claudeCmdsDir));
+    console.log(chalk.green('✓ [Claude Code] 9 comandos /fwb-* instalados en: ') + chalk.cyan(claudeCmdsDir));
 
     const claudeSettingsFile = configureClaudePostEditHook();
     console.log(chalk.green('✓ [Claude Code] Hook automático PostToolUse (ui-check --hook) configurado en: ') + chalk.cyan(claudeSettingsFile));

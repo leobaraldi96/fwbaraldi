@@ -5,6 +5,10 @@
 > [!NOTE]
 > **¿Hola, no entendés un carajo de lo que hay acá?** 👉 **[¡Siga por aquí! (Guía de bienvenida fácil para humanos)](./NO_ENTIENDO_NADA.md)** 🚀
 
+> [!TIP]
+> **¿Solo querés validar una idea, landing o MVP este fin de semana?**
+> Usá la **Ruta Express (`/fwb-lean`)**: 15 minutos antes de programar. (1) 3 preguntas en `01_Brief_Express.md`, (2) contratos mínimos (`DESIGN.md` + `VOICE.md`, apagando el resto) y (3) directo a construir con `ui-check.js` y Tailwind v4+ activos. Si el proyecto crece, escalás a Standard o Enterprise sin tirar nada.
+
 > **AI-Augmented System Product Design**
 >
 > Un framework metodológico diseñado para potenciar el diseño de productos digitales utilizando Inteligencia Artificial como copiloto estratégico en todas las etapas del proceso.
@@ -365,7 +369,7 @@ npx github:leobaraldi96/fwbaraldi
 2. Desplegar el framework como **1 única Skill Global** simultáneamente en **Antigravity (`~/.gemini/config/skills/baraldi-framework/`)**, en **Claude Code (`~/.claude/skills/baraldi-framework/`)** y en el paquete maestro (`~/.fwbaraldi/package/`), limpiando automáticamente cualquier sub-skill o copia huérfana.
 3. Inicializar tu **Arnés Evolutivo Personal (`~/.fwbaraldi/user_harness.md`)** en la primera instalación y **preservarlo intacto** ante cualquier actualización futura del framework.
 4. Configurar de forma segura el servidor MCP `engram` tanto en `~/.gemini/config/mcp_config.json` (Antigravity) como en `~/.claude.json` (Claude Code).
-5. Vincular las reglas operativas globales y la compuerta `ui-check.js` en `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md`, instalar los **8 comandos nativos `/fwb-*`** (`fwb-init`, `fwb-etapa`, `fwb-align`, `fwb-upgrade`, `fwb-backlog`, `fwb-toolbox`, `fwb-evolve`, `fwb-help`) en `~/.claude/commands/` y registrar automáticamente el hook `PostToolUse` (`Write|Edit -> ui-check.js --hook`) en `~/.claude/settings.json`.
+5. Vincular las reglas operativas globales y la compuerta `ui-check.js` en `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md`, instalar los **9 comandos nativos `/fwb-*`** (`fwb-init`, `fwb-lean`, `fwb-etapa`, `fwb-align`, `fwb-upgrade`, `fwb-backlog`, `fwb-toolbox`, `fwb-evolve`, `fwb-help`) en `~/.claude/commands/` y registrar automáticamente el hook `PostToolUse` (`Write|Edit -> ui-check.js --hook`) en `~/.claude/settings.json`.
 
 **Comandos CLI clave disponibles:**
 ```bash

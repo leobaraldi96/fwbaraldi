@@ -66,4 +66,21 @@ Cuando el `Modo de adopción` sea `retrofit`, se activa este flujo mandatorio en
 3. Invocar bajo demanda únicamente la skill de la etapa activa (`skills/methodology/0X_.../SKILL.md`).
 
 ---
+
+## 5. Ruta Express / MVP de fin de semana (`/fwb-lean`)
+
+Pensada para validar una landing, prototipo o MVP en horas sin perder las barandas técnicas del framework:
+
+1. **Encuadre en 3 preguntas (5 min):**
+   - Definir: (a) quién es el usuario objetivo, (b) qué dolor real resuelve y (c) cuál es la acción principal o métrica de éxito.
+   - Guardar el resultado en un único archivo liviano: `docs-fwbaraldi/01_Brief_Express.md` (reemplaza los 6 entregables completos de E01).
+2. **Contratos mínimos (10 min):**
+   - Generar o extraer únicamente `docs-fwbaraldi/DESIGN.md` (paleta, tipografía, clases base) y `docs-fwbaraldi/VOICE.md` (tono, glosario breve y Sentence case).
+   - **Apagar** temporalmente `BUSINESS.md`, `SECURITY.md`, `LEGAL.md`, `UX.md`, `KNOWLEDGE.md`, Stakeholder Maps, Service Blueprints y ceremonias grupales.
+3. **Construcción directa con red de seguridad:**
+   - Pasar directo a maquetar e implementar código manteniendo activas todas las barreras mecánicas: `ui-check.js --preflight`, Tailwind v4+ por defecto, supremacía de hojas CSS, límite de 350 líneas por archivo y validación `ui-check.js` antes de entregar.
+4. **Escalado sin retrabajo:**
+   - Si el MVP valida en producción y crece, cambiar el perfil en `docs-fwbaraldi/README.md` a **Standard** o **Enterprise** y completar los contratos faltantes sin tirar el código existente.
+
+---
 *Framework Baraldi v2.35.0 · 00_boot/onboarding_and_retrofit.md*

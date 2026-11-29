@@ -23,6 +23,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
   - Boot Footprint reducido de `102.863` chars (~`25.716` tokens en v2.34.0) a `43.506` chars (~`10.877` tokens en v2.35.0): **-57.7%** de carga de arranque.
   - Cobertura determinista sobre corpus de 12 escenarios reales: recall subió de `3/10` (`30%`) a `10/10` (`100%`) con `0/2` (`0%`) falsos positivos, y `8/8` tests aprobados en `npm test`.
 - **Sincronización integral de documentación y blindaje de scripts:**
+  - Incorporada la **Ruta Express (`/fwb-lean`)** de 15 minutos en `README.md`, `SKILL.md`, `00_boot/onboarding_and_retrofit.md` y como 9° comando nativo en `scripts/install.js` (`fwb-lean.md`), para validar landings/MVPs sin burocracia conservando las barreras técnicas de UI.
   - Actualizados `README.md` (badge `2.35.0`, métricas de benchmark, estructura completa con `00_boot/onboarding_and_retrofit.md` y nuevos scripts, hook `PostToolUse` y CLI), `DOCUMENTACION_IA.md`, `ARQUITECTURA_CORE.md`, `MAPA_DE_ARTEFACTOS.md`, `SECURITY.md`, `NO_ENTIENDO_NADA.md` y el bloque `--help` de `scripts/install.js`.
   - Actualizado `scripts/bump-footers.js` para sincronizar automáticamente el badge de versión en `README.md` y el ancla de instalación en `NO_ENTIENDO_NADA.md`.
 
