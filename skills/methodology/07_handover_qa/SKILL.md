@@ -6,7 +6,7 @@ description: >
   auditoría de linaje de datos, verificación en vivo con herramientas MCP y QA visual/técnico final.
 keywords: handover, qa, quality-assurance, design-handoff, completeness-audit, developer-handoff, data-lineage, live-qa
 status: operational
-version: "2.33.0"
+version: "2.35.0"
 framework: Baraldi
 stage: "07"
 stage_name: "Handover & Quality Assurance"
@@ -39,6 +39,8 @@ Cuando el entorno de ejecución cuente con servidores MCP o herramientas de term
    - Verificar que el chequeo estático de tipos y el build del proyecto pasen con **0 errores** tras cualquier cambio de interfaz o modelo.
 3. **Auditoría de DOM, Consola y Vitales (si hay Browser / DevTools MCP):**
    - Contrastar la vista renderizada contra `docs-fwbaraldi/06_UI/showroom.html` y `DESIGN.md`, verificando ausencia de errores en consola, recursos rotos (404) y estabilidad de layout (CLS).
+4. **Verificación de entorno de pruebas y almacenamiento de media:**
+   - Confirmar contra `SECURITY.md` y `BUSINESS.md` la **cuenta oficial de pruebas** autorizada para mutaciones E2E (evitando contaminar cuentas reales) y verificar que los archivos e imágenes respeten la **política de almacenamiento** acordada (hosting propio vs. bucket cloud).
 
 ---
 
@@ -117,4 +119,4 @@ En el cierre, el Agente actúa como un **guardián de la excelencia y veedor de 
 *   **El rol de acompañamiento:** Recordar que el diseño sigue vivo durante el código, asistiendo y resolviendo dudas técnicas en tiempo real.
 
 ---
-*Framework Baraldi v2.33.0 · skills/methodology/07_handover_qa/SKILL.md*
+*Framework Baraldi v2.35.0 · skills/methodology/07_handover_qa/SKILL.md*

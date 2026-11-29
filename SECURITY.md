@@ -37,6 +37,7 @@ El framework realiza llamadas externas únicamente en los siguientes casos de "S
 3.  **Rutas Absolutas:** El framework utiliza rutas absolutas locales para interactuar con tus archivos, asegurando que el agente solo trabaje dentro del perímetro autorizado.
 4.  **Memoria Sensible:** Si un hallazgo del proyecto es extremadamente confidencial, puedes pedir a la IA que no lo guarde en la memoria persistente de Engram.
 5.  **Custodia de Backups:** Los archivos generados por `fwbaraldi backup` contienen la totalidad de las memorias locales del sistema. Guárdalos en ubicaciones cifradas o de acceso controlado (como nubes privadas o discos externos protegidos) para evitar accesos no autorizados a tus actas estratégicas.
+6.  **Auditoría Anti-Secretos y Entorno de Pruebas:** `scripts/evolve.js` y `scripts/internal-audit.js` escanean automáticamente patrones de API keys para prevenir fugas en el arnés personal o en las skills. En proyectos de producto, `templates/security_md.md` documenta explícitamente la cuenta oficial de pruebas E2E y la política de almacenamiento de media autorizada.
 
 ---
-*Framework Baraldi v2.33.0 · Transparencia y Ética Agéntica*
+*Framework Baraldi v2.35.0 · Transparencia y Ética Agéntica*

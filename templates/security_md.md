@@ -1,6 +1,6 @@
-# Contrato de Seguridad & Permisos — {NOMBRE_DEL_PRODUCTO}
+# Contrato de Seguridad y Permisos - {NOMBRE_DEL_PRODUCTO}
 
-> **Fuente de Verdad de Ciberseguridad & Acceso:** Este documento establece las directivas de seguridad, autenticación, autorización y protección de datos. Todo código backend, endpoints y reglas de base de datos deben auditarse contra este estándar.
+> **Fuente de Verdad de Ciberseguridad y Acceso:** Este documento establece las directivas de seguridad, autenticación, autorización y protección de datos. Todo código backend, endpoints y reglas de base de datos deben auditarse contra este estándar.
 
 ---
 
@@ -40,7 +40,14 @@
 
 ---
 
-## NEVER List — Prohibiciones de Seguridad
+## 4. Entorno de pruebas y almacenamiento de media
+
+* **Cuenta oficial de pruebas E2E:** `{test@dominio.com / ID de tenant de pruebas}` (única cuenta autorizada para mutaciones de testing; prohibido probar contra cuentas productivas de clientes reales).
+* **Política de almacenamiento de media:** `{Hosting propio (/img/, /uimg/) o Bucket Cloud autorizado}` (definir el único destino permitido para imágenes y archivos subidos).
+
+---
+
+## NEVER List - Prohibiciones de Seguridad
 - **NUNCA** devuelvas contraseñas (ni hashes), tokens sensibles o datos de pago en respuestas de API.
 - **NUNCA** deshabilites RLS en tablas de producción.
 - **NUNCA** confíes en datos de sesión que provengan únicamente del `localStorage` sin verificación criptográfica en backend.

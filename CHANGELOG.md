@@ -5,6 +5,52 @@ Todas las actualizaciones destacadas de este proyecto se documentarán en este a
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/), 
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
 
+## [2.35.0] - 2026-11-29
+
+### Compuertas mecánicas de frontend (v3), Dieta SSOT de arranque, Hooks nativos y Benchmark real
+- **Evolución de `scripts/ui-check.js` a v3 (4 barreras mecánicas reales):**
+  - **Tailwind v4+ por defecto:** Activo siempre salvo que `package.json` declare explícitamente v3; ampliado para bloquear `bg-opacity-*`, `text-opacity-*`, `flex-shrink-*`, `flex-grow-*`, `bg-gradient-to-*`, `overflow-ellipsis`, `leading-[1]`, `-ml-0`, `outline-none`, `[var(--...)]` y `data-[...]:`.
+  - **Supremacía real de hojas CSS (FAIL bloqueante):** Escaneo multi-hoja CSS (`@utility`, `@theme`, `.btn-*`, `.badge-*`, `.container-main`, `.max-w-page`) y bloqueo `FAIL` cuando se arman botones, badges o contenedores de vista con Tailwind ad-hoc en lugar de usar las clases del proyecto.
+  - **Anti-inflación y utilidades redundantes:** Bloqueo de `flex flex-row` y `block w-full` en elementos de bloque (`REDUNDANT_UTILITY`), más alerta `CLASS_INFLATION` ante cadenas de 12+ clases cuando existen clases compuestas en CSS.
+  - **Contratos `DESIGN.md` parseables:** Lectura automática de listas YAML `forbidden_classes` y `canonical_classes` en `docs-fwbaraldi/DESIGN.md`.
+  - **Modos `--preflight` y `--hook`:** Inventario rápido de CSS, layouts/shells y vistas hermanas previo a maquetar (`--preflight`), y modo stdin JSON para ejecución automática en hooks post-edición (`--hook`).
+- **Dieta estructural de arranque SSOT (`00_boot/context.md`, `00_boot/onboarding_and_retrofit.md` y `00_core_guardrails`):**
+  - Desacople de plantillas de onboarding/Retrofit hacia carga bajo demanda y eliminación de duplicaciones literales sin pérdida de reglas normativas.
+- **Hooks nativos `PostToolUse` en `scripts/install.js` y escaneo anti-secretos:**
+  - Registro seguro e idempotente de `ui-check.js --hook` sobre `Write|Edit` en `~/.claude/settings.json` al instalar para Claude Code.
+  - Detección automática de patrones de API keys en `scripts/evolve.js` y `scripts/internal-audit.js`.
+- **Medición de impacto real (`scripts/benchmark.js` / `npm run benchmark`) y suite `scripts/ui-check.test.js` ampliada a 8 tests:**
+  - Boot Footprint reducido de `102.863` chars (~`25.716` tokens en v2.34.0) a `43.506` chars (~`10.877` tokens en v2.35.0): **-57.7%** de carga de arranque.
+  - Cobertura determinista sobre corpus de 12 escenarios reales: recall subió de `3/10` (`30%`) a `10/10` (`100%`) con `0/2` (`0%`) falsos positivos, y `8/8` tests aprobados en `npm test`.
+- **Sincronización integral de documentación y blindaje de scripts:**
+  - Actualizados `README.md` (badge `2.35.0`, métricas de benchmark, estructura completa con `00_boot/onboarding_and_retrofit.md` y nuevos scripts, hook `PostToolUse` y CLI), `DOCUMENTACION_IA.md`, `ARQUITECTURA_CORE.md`, `MAPA_DE_ARTEFACTOS.md`, `SECURITY.md`, `NO_ENTIENDO_NADA.md` y el bloque `--help` de `scripts/install.js`.
+  - Actualizado `scripts/bump-footers.js` para sincronizar automáticamente el badge de versión en `README.md` y el ancla de instalación en `NO_ENTIENDO_NADA.md`.
+
+## [2.34.0] - 2026-11-29
+
+### Promoción de aprendizajes reales (Harness²), `ui-check.js` v2 con tests y `evolve.js`
+- **Promoción de 10 aprendizajes agnósticos al Core (`00_boot/context.md`, `00_core_guardrails`, `00_system_awareness`, Etapas 05, 06, 07 y `templates/security_md.md`):**
+  - **Modo diagnóstico estrictamente read-only:** Prohibido editar archivos o aplicar arreglos cuando el usuario solo pidió diagnosticar o auditar.
+  - **Inmunidad de ediciones manuales del usuario:** Re-leer siempre el archivo antes de editar y prohibir sobrescribir ajustes aplicados por el humano.
+  - **Matiz de servidor dev (`npm run dev`):** Prohibido matar o reiniciar un servidor activo del usuario, pero autorizado iniciarlo en segundo plano si no hay ninguno levantado para probar en vivo.
+  - **Preguntar solo lo que cambia la acción (anti-interrogatorio):** Asumir con `[SUPUESTO]` lo deducible por sentido común y evitar preguntas sobre cuentas o límites de terceros.
+  - **Jerarquía de reutilización en vistas nuevas:** Orden estricto componente existente -> `showroom.html` -> `DESIGN.md` -> proponer antes de crear.
+  - **Detección de versión de stack y política única de iconografía:** Leer `package.json` antes de emitir sintaxis (Tailwind v4 vs. v3), definir una única fuente de íconos en `DESIGN.md` y validar estética móvil en Ronda 1 antes de escalar vistas.
+  - **Resiliencia UX en búsqueda móvil y listas masivas (Etapa 05):** `trim()` para espacios de autocorrector móvil y paginación explícita API/DB + DOM en catálogos > 500 filas.
+  - **Entorno de pruebas y almacenamiento de media (Etapa 07 y `templates/security_md.md`):** Registro explícito de cuenta oficial de pruebas E2E y destino permitido de imágenes/archivos.
+  - **Higiene en Engram (`00_system_awareness`):** Título obligatorio en todo `mem_save` y saneamiento anti-secretos antes de persistir.
+  - **Coherencia de chat en `00_boot/context.md`:** Eliminados los emojis decorativos de las plantillas de Panel de Reingreso y Onboarding Adaptativo.
+- **Evolución de `scripts/ui-check.js` (v2) y suite de tests (`scripts/ui-check.test.js`):**
+  - Soporte para variables CSS dinámicas (`style={{ '--var': val }}`) y directiva de escape `fwb-ignore-line`.
+  - Expansión de `OFF_TOKEN_CLASS` para atrapar `bg-amber-*`, `text-amber-*`, `bg-emerald-*`, `text-emerald-*`, `bg-green-*`, `text-green-*`.
+  - Nueva compuerta `TAILWIND_V4_SYNTAX` activada automáticamente al detectar Tailwind v4 en `package.json`.
+  - Suite automatizada con `node:test` conectada a `npm test`.
+- **Nuevo inspector CLI `scripts/evolve.js` (`npm run evolve` / `fwb-evolve`):**
+  - Lee `~/.fwbaraldi/user_harness.md` y lista todas las lecciones pendientes/activas candidatas para `/fwb-evolve`.
+- **Hardening de auditoría y saneamiento:**
+  - `scripts/internal-audit.js` ahora verifica mojibake UTF-8 en archivos core (`package.json`, `SKILL.md`, `00_boot/context.md`) y versiones previas incluyendo `2.33.x`.
+  - Corrección de `templates/security_md.md` (reemplazo de guiones largos `—` por `-`).
+
 ## [2.33.0] - 2026-11-11
 
 ### 🌐 Instalación Omnipresente (Antigravity + Claude Code), Slash Commands Nativos, Mapeo Multi-Host y Blindaje `ui-check.js`

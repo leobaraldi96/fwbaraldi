@@ -6,7 +6,7 @@ description: >
   Crea el contrato visual para la implementación agéntica (DESIGN.md) y el Showroom vivo (showroom.html).
 keywords: visual design, ui, tokens, design system, design.md, showroom.html, css variables.
 status: operational
-version: "2.33.0"
+version: "2.35.0"
 ---
 
 # Etapa 06 - Visual design (UI)
@@ -97,6 +97,10 @@ El Agente debe **bloquear** el proceso si detecta:
 ## ALWAYS List - Mandatos de comportamiento
 - **Siempre** justifica la estética basada en beneficios técnicos (legibilidad) o psicológicos.
 - **Siempre** fragmenta la interfaz en componentes modulares reutilizables y desacoplados.
+- **Siempre** aplica la **jerarquía de reutilización en vistas nuevas**: buscar en orden estricto (1) componente existente, (2) patrón de `showroom.html`, (3) token de `DESIGN.md`, (4) proponer antes de crear; prohibido improvisar markup propio o anchos a mano.
+- **Siempre** declara una **política única de iconografía** en `DESIGN.md` (ej. librería única de íconos vectoriales), prohibiendo mezclarla con SVGs sueltos exportados de herramientas de diseño y separando explícitamente íconos de ilustraciones o fondos.
+- **Siempre** detecta la versión real del stack en `package.json` antes de emitir código visual (ej. usar sintaxis nativa de Tailwind v4 `h-(--var)`, `data-disabled:`, `bg-linear-to-*` en lugar de sintaxis heredada de v3).
+- **Siempre** realiza **validación estética móvil en Ronda 1** contra el benchmark antes de multiplicar vistas secundarias.
 - **Siempre** utiliza el *Taste Spectrum* como una conversación para calibrar el diseño.
 - **Siempre** prepara el terreno para la sincronización 1:1 con Figma (API Sync).
 - **Siempre** documenta las reglas de redondeo, sombras, elevación y ecualización entre módulos en las especificaciones.
@@ -130,4 +134,4 @@ En la fase visual, el Agente actúa como un **director de arte** que educa el oj
 *   **Decisión compartida:** Nunca entregar un diseño finalizado sin haber transitado los hitos de decisión con el humano.
 
 ---
-*Framework Baraldi v2.33.0 · skills/methodology/06_visual_design_ui/SKILL.md*
+*Framework Baraldi v2.35.0 · skills/methodology/06_visual_design_ui/SKILL.md*

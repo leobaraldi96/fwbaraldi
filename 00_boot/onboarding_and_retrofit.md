@@ -1,0 +1,69 @@
+# Framework Baraldi - Onboarding Adaptativo y Protocolo Retrofit (v2.35.0)
+
+> **Carga bajo demanda:** Cargar este archivo únicamente durante `/fwb-init`, al iniciar un proyecto sin memoria previa en Engram o al adoptar el framework sobre un codebase preexistente (`modo: retrofit`).
+
+---
+
+## 1. Calibración unificada en inicialización (`/fwb-init`)
+
+Para eliminar interrogatorios redundantes, al inicializar un proyecto la IA realiza **una única calibración interactiva** (usando `ask_question` / `AskUserQuestion` si está disponible) consultando dos dimensiones:
+
+### A. Setup operativo
+- **Solo-Pilot:** 1 persona operando todo el ciclo (elimina workshops grupales y ceremonias multi-equipo, reemplazándolos por checkpoints ágiles de reflexión).
+- **Equipo / Stakeholders:** Habilita ceremonias formales de alineación y entregables para terceros.
+
+### B. Perfil de rigor operativo (Project Rigor Profiling)
+1. **Modo Lean / MVP Express (velocidad pura):**
+   - *Contratos provistos:* Solo `DESIGN.md` + `VOICE.md`.
+   - *Documentación:* Ligera, sin burocracia de CX ni manuales.
+2. **Modo Standard Product (SaaS / app digital - recomendado):**
+   - *Contratos provistos:* `DESIGN.md` + `VOICE.md` + `BUSINESS.md` + `UX.md`.
+   - *Documentación:* Compilación de `KNOWLEDGE.md` al cierre de la Etapa 07.
+3. **Modo Enterprise / Hardened (fintech, salud, multi-tenant, regulado):**
+   - *Contratos provistos:* Suite completa (`DESIGN.md`, `VOICE.md`, `BUSINESS.md`, `SECURITY.md`, `LEGAL.md`, `UX.md`, `KNOWLEDGE.md`).
+   - *Documentación:* Full Help Center + manuales por rol + RAG Context Chunks para asistente IA.
+4. **Modo Custom / Modular:**
+   - El usuario selecciona manualmente qué contratos y qué etapas encender o apagar.
+
+---
+
+## 2. Escenario B: Proyecto nuevo o sin memoria previa (Onboarding Adaptativo)
+
+Si el Paso -3 no encontró memoria previa o se ejecuta `/fwb-init`:
+
+1. **Censo no-invasivo del workspace:** Escanear la raíz para evaluar si está vacío (Greenfield) o contiene código previo (In-flight / Legacy: WordPress, React, Next.js, HTML, etc.).
+2. **Calibración y respuesta adaptada:**
+   - **Caso 1: Proyecto desde cero (Greenfield - carpeta vacía):**
+     > **Bienvenido al Framework Baraldi.** Detecto que este proyecto arranca desde cero.
+     > **Por dónde empezar:** Te recomiendo arrancar en la **Etapa 01: Problem Framing**. Antes de tirar código o diseño visual, definiremos el problema real, el usuario y la propuesta de valor.
+     > *¿Definimos el nombre del proyecto, elegimos el perfil de rigor y arrancamos con 3 preguntas estratégicas sobre el problema?*
+   - **Caso 2: Proyecto en curso (In-flight / Legacy con código existente):**
+     > **Bienvenido al Framework Baraldi.** Detecto código y estructura previa ([Stack detectado con N archivos]).
+     > **Qué puedo hacer por este proyecto hoy mismo:**
+     > 1. **Auditoría UI y extracción de DESIGN.md:** Escanear vistas y hojas CSS actuales para extraer paleta real, fuentes y clases compuestas existentes.
+     > 2. **Creación del Showroom interactivo:** Montar `docs-fwbaraldi/06_UI/showroom.html` con los tokens, botones y estados vigentes.
+     > 3. **Mapeo de arquitectura (sitemap / flujos):** Reconstruir el mapa de navegación actual y dependencias ocultas.
+     > 4. **Orden de Backlog Estratégico:** Centralizar deudas técnicas y pendientes en `docs-fwbaraldi/00_Backlog_Estrategico.md`.
+     > *¿Querés que hagamos una auditoría rápida de interfaz para extraer DESIGN.md y montar el Showroom, o por dónde preferís comenzar?*
+
+---
+
+## 3. Protocolo de adopción retroactiva (Retrofit)
+
+Cuando el `Modo de adopción` sea `retrofit`, se activa este flujo mandatorio en lugar de iniciar la Etapa 01 desde cero:
+
+1. **Auditoría de activos existentes (Retrofit Audit):** No sugerir pasos ni crear artefactos nuevos hasta inspeccionar el codebase y documentación previa (PRDs, briefs, specs, Figma).
+2. **Mapeo de equivalencias metodológicas:** Ubicar el estado real del proyecto frente a las 8 etapas del framework para determinar la etapa equivalente actual.
+3. **Identificación de brechas (Gap Analysis):** Detectar qué supuestos críticos o artefactos fundacionales faltan o representan riesgo técnico/de negocio.
+4. **Plan de alineación rápida:** Proponer un plan quirúrgico para cubrir brechas críticas sin reconstruir todo desde cero.
+
+---
+
+## 4. Cómo cargar el contexto manualmente en cualquier LLM
+
+1. Copiar `00_boot/context.md` al inicio de la conversación.
+2. Completar los datos del proyecto activo (ruta, nombre, setup, perfil de rigor, etapa).
+3. Invocar bajo demanda únicamente la skill de la etapa activa (`skills/methodology/0X_.../SKILL.md`).
+
+---
+*Framework Baraldi v2.35.0 · 00_boot/onboarding_and_retrofit.md*

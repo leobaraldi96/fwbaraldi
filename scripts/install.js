@@ -13,6 +13,8 @@ import { fileURLToPath } from 'url';
 import { runBackup } from './backup.js';
 import { runRestore } from './restore.js';
 import { runUiCheck } from './ui-check.js';
+import { runEvolve } from './evolve.js';
+import { runBenchmark } from './benchmark.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -268,6 +270,52 @@ function configureClaudeGlobalRule() {
   return upsertRuleBlock(claudeMdPath, uiCheckPosix, harnessPosix);
 }
 
+function configureClaudePostEditHook() {
+  const homeDir = os.homedir();
+  const claudeDir = path.join(homeDir, '.claude');
+  if (!fs.existsSync(claudeDir)) {
+    fs.mkdirSync(claudeDir, { recursive: true });
+  }
+  const settingsPath = path.join(claudeDir, 'settings.json');
+  let settings = {};
+  if (fs.existsSync(settingsPath)) {
+    try {
+      const raw = fs.readFileSync(settingsPath, 'utf8').trim();
+      if (raw) settings = JSON.parse(raw);
+    } catch {
+      try {
+        fs.copyFileSync(settingsPath, `${settingsPath}.bak`);
+      } catch (_) {}
+      settings = {};
+    }
+  }
+
+  const uiCheckPosix = path.join(homeDir, '.claude', 'skills', 'baraldi-framework', 'scripts', 'ui-check.js').replace(/\\/g, '/');
+  const hookCommand = `node "${uiCheckPosix}" --hook`;
+
+  if (!settings.hooks || typeof settings.hooks !== 'object') settings.hooks = {};
+  if (!Array.isArray(settings.hooks.PostToolUse)) settings.hooks.PostToolUse = [];
+
+  const alreadyRegistered = settings.hooks.PostToolUse.some(entry =>
+    Array.isArray(entry?.hooks) && entry.hooks.some(h => String(h?.command || '').includes('ui-check.js'))
+  );
+
+  if (!alreadyRegistered) {
+    settings.hooks.PostToolUse.push({
+      matcher: 'Write|Edit',
+      hooks: [
+        {
+          type: 'command',
+          command: hookCommand
+        }
+      ]
+    });
+    fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2), 'utf8');
+  }
+
+  return settingsPath;
+}
+
 function configureClaudeCommands() {
   const homeDir = os.homedir();
   const commandsDir = path.join(homeDir, '.claude', 'commands');
@@ -359,7 +407,20 @@ async function run() {
   }
 
   if (firstArg === 'ui-check' || firstArg === 'uicheck' || firstArg === 'lint-ui') {
-    await runUiCheck(args.slice(1));
+    const exitCode = await runUiCheck(args.slice(1));
+    if (exitCode !== 0) process.exit(exitCode);
+    return;
+  }
+
+  if (firstArg === 'evolve') {
+    const exitCode = runEvolve(args.slice(1));
+    if (exitCode !== 0) process.exit(exitCode);
+    return;
+  }
+
+  if (firstArg === 'benchmark') {
+    const exitCode = await runBenchmark(args.slice(1));
+    if (exitCode !== 0) process.exit(exitCode);
     return;
   }
 
@@ -390,7 +451,9 @@ Uso:
 
 Comandos:
   (default)             Instala y despliega el orquestador global
-  ui-check [archivos]   Ejecuta el UI Gatekeeper determinista sobre vistas modificadas
+  ui-check [archivos]   Ejecuta el UI Gatekeeper v3 (--preflight, --hook o validación de vistas)
+  evolve                Lista lecciones pendientes/activas de user_harness.md y escanea secretos
+  benchmark             Mide reducción de tokens en boot y recall determinista de ui-check.js
   backup                Crea una copia de seguridad (.zip) de la memoria Engram
   restore               Restaura una copia de seguridad de la memoria Engram
 
@@ -572,6 +635,9 @@ Opciones:
 
     const claudeCmdsDir = configureClaudeCommands();
     console.log(chalk.green('✓ [Claude Code] 8 comandos /fwb-* instalados en: ') + chalk.cyan(claudeCmdsDir));
+
+    const claudeSettingsFile = configureClaudePostEditHook();
+    console.log(chalk.green('✓ [Claude Code] Hook automático PostToolUse (ui-check --hook) configurado en: ') + chalk.cyan(claudeSettingsFile));
   }
 
   if (!hasAntigravity && !hasClaude) {

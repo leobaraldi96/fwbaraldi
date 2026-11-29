@@ -44,6 +44,18 @@ else reportSuccess(`Versión sincronizada en 00_boot/context.md`);
 if (bootContext.includes('—')) reportIssue(`Se detectaron guiones largos (—) prohibidos en 00_boot/context.md`);
 else reportSuccess(`Ortotipografía sin guiones largos verificada en 00_boot/context.md`);
 
+// Check UTF-8 sin mojibake en archivos core
+const mojibakePattern = /(?:Ã³|Ã±|Ã¡|Ã©|Ã­|Ãº|Ã\x83)/;
+const coreEncodingTargets = ['package.json', 'SKILL.md', path.join('00_boot', 'context.md')];
+for (const relTarget of coreEncodingTargets) {
+    const rawText = fs.readFileSync(path.join(rootDir, relTarget), 'utf8');
+    if (mojibakePattern.test(rawText)) {
+        reportIssue(`Corrupción de encoding UTF-8 (mojibake) detectada en ${relTarget}`);
+    } else {
+        reportSuccess(`Encoding UTF-8 limpio verificado en ${relTarget}`);
+    }
+}
+
 // Check Showroom Template Hygiene
 const showroomPath = path.join(rootDir, 'templates', 'showroom_ui.html');
 if (fs.existsSync(showroomPath)) {
@@ -214,8 +226,12 @@ allSkillMdFiles.forEach(filePath => {
         reportIssue(`Guiones largos prohibidos (em-dash / en-dash) detectados en ${relPath}`);
         subFileIssues++;
     }
-    if (/2\.(28|29|30|31|32)\.\d+/.test(content)) {
+    if (/2\.(28|29|30|31|32|33|34)\.\d+/.test(content)) {
         reportIssue(`Versión desactualizada detectada en ${relPath} (se esperaba ${currentVersion})`);
+        subFileIssues++;
+    }
+    if (/(?:\bAIza[0-9A-Za-z_-]{20,}\b|\bsk-[0-9A-Za-z]{20,}\b|\bAQ\.Ab[0-9A-Za-z_-]{20,}\b|\bghp_[0-9A-Za-z]{20,}\b|\bsb_secret_[0-9A-Za-z_-]{10,}\b)/.test(content)) {
+        reportIssue(`Posible API key o secreto expuesto detectado en ${relPath}`);
         subFileIssues++;
     }
     if (/^#\s+Skill\s+\d+/m.test(content)) {
@@ -244,7 +260,7 @@ rootMdFiles.forEach(filePath => {
         reportIssue(`Archivo de raíz '${fileName}' no incluye la versión actual (${currentVersion})`);
         rootFileIssues++;
     }
-    if ((/v2\.(26|27|28|29|30|31|32)\.\d+/.test(content)) && fileName !== 'README.md') {
+    if ((/v2\.(26|27|28|29|30|31|32|33|34)\.\d+/.test(content)) && fileName !== 'README.md') {
         reportIssue(`Archivo de raíz '${fileName}' contiene referencias a versiones obsoletas`);
         rootFileIssues++;
     }

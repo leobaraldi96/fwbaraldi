@@ -5,7 +5,7 @@ description: >
   Define el comportamiento, los estados, la ecualización anatómica entre módulos y el esqueleto de la experiencia.
 keywords: ux, interaction design, micro-interactions, states, wireframes, user experience, module equalization.
 status: operational
-version: "2.33.0"
+version: "2.35.0"
 framework: Baraldi
 stage: "05"
 stage_name: "Interaction Design (UX)"
@@ -105,6 +105,7 @@ El Agente debe **bloquear** el proceso si detecta:
 - **Siempre** realiza un "mental walkthrough" con el usuario para detectar fricciones antes de cerrar una pantalla.
 - **Siempre** redacta el **VOICE.md** definiendo tono, voz y reglas gramaticales del sistema.
 - **Siempre** utiliza el *AI Interaction Engine* para productos con capacidades de inteligencia artificial.
+- **Siempre** garantiza resiliencia UX en búsqueda móvil y listas masivas: normalizar espacios finales agregados por autocorrectores (`trim()`) en buscadores, y exigir paginación explícita tanto en API/DB (evitar truncamiento silencioso como el límite de 1.000 filas en PostgREST) como en DOM (evitar congelamiento en móvil en colecciones mayores a 500 ítems).
 
 ---
 
@@ -137,4 +138,4 @@ En esta etapa, el Agente no solo dibuja; enseña y facilita la decisión arquite
 *   **Traspaso de dibujo (handoff visual al humano):** Al finalizar de entregar los artefactos, la IA debe detenerse y delegar explícitamente el diseño al humano con este enfoque: *"Listo, tenés todos los artefactos de la Etapa 05. Ahora te toca a vos diseñar los wireframes (en baja o media fidelidad) basándote en estas definiciones. Tenés dos opciones para que trabajemos juntos: 1) Si usás el protocolo MCP (Figma, Stitch), nos conectamos al lienzo y lo armamos en equipo. 2) Si preferís hacerlo por tu cuenta, no es obligatorio usar MCP: podés pasarme capturas de pantalla por acá, o ir guardando tus exportaciones dentro de la carpeta 'docs-fwbaraldi/05_Interaction_Design/wireframes/' y avisarme para que yo las revise, critique y vayamos iterando versión a versión."*
 
 ---
-*Framework Baraldi v2.33.0 · skills/methodology/05_interaction_design_ux/SKILL.md*
+*Framework Baraldi v2.35.0 · skills/methodology/05_interaction_design_ux/SKILL.md*

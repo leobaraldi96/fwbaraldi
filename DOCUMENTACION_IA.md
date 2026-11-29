@@ -3,7 +3,7 @@
 > **⚠️ Este archivo es para humanos (desarrolladores, configuradores, colaboradores) y para agentes externos en primera instalación.**
 > Los modelos de IA que ya tienen el framework instalado **no deben cargar este archivo** en el ciclo de boot porque genera tokens redundantes sin aportar valor operativo. El agente carga directamente `SKILL.md` -> `00_boot/context.md` -> `~/.fwbaraldi/user_harness.md` -> skills específicas.
 
-**AI-Augmented System Product Design · v2.33.0 · Leo Baraldi**
+**AI-Augmented System Product Design · v2.35.0 · Leo Baraldi**
 
 ---
 
@@ -21,34 +21,35 @@ README.md -> ARQUITECTURA_CORE.md -> CHANGELOG.md
 
 ---
 
-## 📁 Mapa del repositorio (v2.33.0)
+## 📁 Mapa del repositorio (v2.35.0)
 
 ```text
 fwbaraldi/
 ├── SKILL.md                          <- Entrada del agente IA (cargar primero)
 ├── 00_boot/
-│   └── context.md                    <- Identidad, protocolo de boot, Harness² y memoria
+│   ├── context.md                    <- Identidad, protocolo de boot SSOT, Harness² y memoria
+│   └── onboarding_and_retrofit.md    <- Calibración inicial y protocolo Retrofit (carga bajo demanda)
 │
 ├── skills/
 │   ├── core/
-│   │   ├── 00_core_guardrails/       <- Reglas de disciplina, ergonomía cognitiva y comunicación (v2.33.0)
-│   │   ├── 00_kalman_guardrail/      <- Calibración por Blast Radius y control de deriva (v2.33.0)
-│   │   ├── 00_operational_hygiene/   <- Branches, soberanía Git manual y handoff (v2.33.0)
-│   │   ├── 00_project_health_audit/  <- Framework Doctor (Auditoría de salud v2.33.0)
-│   │   ├── 00_skill_evaluation/      <- Skill Judge y Contraste Conductual Harness² (v2.33.0)
+│   │   ├── 00_core_guardrails/       <- Reglas de disciplina, ergonomía cognitiva y comunicación (v2.35.0)
+│   │   ├── 00_kalman_guardrail/      <- Calibración por Blast Radius y control de deriva (v2.35.0)
+│   │   ├── 00_operational_hygiene/   <- Branches, soberanía Git manual y handoff (v2.35.0)
+│   │   ├── 00_project_health_audit/  <- Framework Doctor (Auditoría de salud v2.35.0)
+│   │   ├── 00_skill_evaluation/      <- Skill Judge y Contraste Conductual Harness² (v2.35.0)
 │   │   └── 00_system_awareness/      <- Consciencia Sistémica, 3 Anillos y Memoria (Engram v1.20.0)
 │   │
 │   ├── methodology/
-│   │   ├── 01_problem_framing/       <- Hardened v2.33.0
-│   │   ├── 02_system_analysis/       <- Hardened v2.33.0
-│   │   ├── 03_product_logic/         <- Hardened v2.33.0 (Parent/Child Slicing + Data Lineage)
-│   │   ├── 04_information_architecture/ <- Hardened v2.33.0
-│   │   ├── 05_interaction_design_ux/ <- Hardened v2.33.0 (Cross-Module Equalization)
-│   │   ├── 06_visual_design_ui/      <- Hardened v2.33.0 (Triple Aduana)
-│   │   ├── 07_handover_qa/           <- Hardened v2.33.0 (SDD Review Path + Live Env Audit)
-│   │   └── 08_continuous_discovery_telemetry/ <- Telemetría y Data UX v2.33.0
+│   │   ├── 01_problem_framing/       <- Hardened v2.35.0
+│   │   ├── 02_system_analysis/       <- Hardened v2.35.0
+│   │   ├── 03_product_logic/         <- Hardened v2.35.0 (Parent/Child Slicing + Data Lineage)
+│   │   ├── 04_information_architecture/ <- Hardened v2.35.0
+│   │   ├── 05_interaction_design_ux/ <- Hardened v2.35.0 (Cross-Module Equalization)
+│   │   ├── 06_visual_design_ui/      <- Hardened v2.35.0 (Triple Aduana)
+│   │   ├── 07_handover_qa/           <- Hardened v2.35.0 (SDD Review Path + Live Env Audit)
+│   │   └── 08_continuous_discovery_telemetry/ <- Telemetría y Data UX v2.35.0
 │   │
-│   └── toolbox/                      <- Arsenal de 16 protocolos estratégicos (v2.33.0)
+│   └── toolbox/                      <- Arsenal de 16 protocolos estratégicos (v2.35.0)
 │
 ├── templates/                        <- Suite de Contratos Vivos de Soberanía
 │   ├── business_md.md
@@ -64,7 +65,7 @@ fwbaraldi/
 │   ├── ejemplo_knowledge_block.md
 │   ├── user_harness.md               <- Arnés Evolutivo Personal del Usuario (Harness²)
 │   └── docs_readme.md
-├── scripts/                          <- Utilidades CLI y automatizaciones (install, align, backup, restore)
+├── scripts/                          <- Utilidades CLI y validadores (install, align, backup, restore, ui-check, ui-check.test, evolve, benchmark, internal-audit)
 ├── references/
 │   └── templates/
 │       └── baraldi_report_standard.css <- Firma visual Dark Mode para reportes
@@ -102,6 +103,7 @@ Si un usuario te pide: *"Leé este repositorio de GitHub e instalá el Framework
 ├── .claude.json                       <- Servidor MCP Engram registrado para Claude Code
 ├── .claude/
 │   ├── CLAUDE.md                      <- Regla de integración global FWB y ruta absoluta a ui-check.js
+│   ├── settings.json                  <- Hook automático PostToolUse (Write|Edit -> ui-check.js --hook)
 │   ├── commands/                      <- 8 comandos nativos /fwb-* (fwb-init.md, fwb-etapa.md, etc.)
 │   └── skills/
 │       └── baraldi-framework/         <- ÚNICA carpeta de FWB en .claude/skills/
@@ -127,6 +129,7 @@ Si un usuario te pide: *"Leé este repositorio de GitHub e instalá el Framework
 2. **Arnés evolutivo del usuario (`Harness²`):** si `~/.fwbaraldi/user_harness.md` no existe, copiar `templates/user_harness.md` hacia `~/.fwbaraldi/user_harness.md`. Si ya existe, **preservarlo intacto sin sobrescribirlo** para no perder el aprendizaje acumulado del usuario.
 3. **Skill global omnipresente:** sincronizar el orquestador en `~/.gemini/config/skills/baraldi-framework`, `~/.claude/skills/baraldi-framework` y `~/.fwbaraldi/package`.
 4. **Reglas globales y comandos `/fwb-*`:** actualizar `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md` con rutas absolutas normalizadas, y generar los 8 comandos `/fwb-*` en `~/.claude/commands/`.
+5. **Hook automático `PostToolUse` (Claude Code):** registrar de forma segura en `~/.claude/settings.json` el hook `ui-check.js --hook` sobre `Write|Edit` para validar archivos UI automáticamente al guardar.
 
 ### 💾 Protocolo de salvaguarda de memoria y arnés (formateo / migración)
 Si el usuario menciona que va a formatear su equipo, migrar de máquina o pide un backup de sus proyectos/memorias:
@@ -136,4 +139,4 @@ Si el usuario menciona que va a formatear su equipo, migrar de máquina o pide u
 
 ---
 
-*Framework Baraldi v2.33.0 · DOCUMENTACION_IA.md · Referencia de Arquitectura e Instalación*
+*Framework Baraldi v2.35.0 · DOCUMENTACION_IA.md · Referencia de Arquitectura e Instalación*
