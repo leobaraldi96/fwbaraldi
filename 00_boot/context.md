@@ -60,7 +60,11 @@ Mapeo transparente entre hosts: `read_file`/`write_file`/`edit_file` <-> `Read`/
    - *Anillo 1 (Core FWB):* Metodología pública en `skills/`.
    - *Anillo 2 (User-Invariant):* `~/.fwbaraldi/user_harness.md` + Engram (`scope: "personal"`, `topic_key: "harness/invariant-rule"`). Ante cualquier corrección transversal del usuario, registrar **en el mismo turno** sin esperar al cierre.
    - *Anillo 3 (Domain Edit):* Reglas del producto en `docs-fwbaraldi/` + Engram (`scope: "project"`).
-5. **Enrutamiento de modelos por rol (Model Routing):** Usar modelo fuerte o con razonamiento profundo para decisiones estratégicas (Etapas 01-03, arquitectura y resolución de contradicciones) y modelo rápido/económico (`flash`/`flash_lite` o equivalente) para subagentes de barrido mecánico, inventarios de archivos, auditorías repetitivas y checklists.
+5. **Enrutamiento de modelos por rol (Model Routing):** En subagentes estándar (`invoke_subagent` / `Agent`), usar modelo fuerte o con razonamiento profundo para decisiones estratégicas (Etapas 01-03, arquitectura y resolución de contradicciones) y modelo rápido/económico (`flash`/`flash_lite` o equivalente) para barrido mecánico, inventarios de archivos, auditorías repetitivas y checklists. Si el usuario activó un enjambre nativo (`/swarm`), respetar siempre la política de modelo del host.
+6. **Compatibilidad Swarm-Ready (solo si el usuario invoca `/swarm`):**
+   - Nunca activar `/swarm` por iniciativa propia; respetar la orquestación y elección de modelo del host.
+   - Todo `brief` de worker frío debe incluir propiedad exclusiva de archivos, contratos a leer (`DESIGN.md`, `VOICE.md`, `showroom.html`) y criterio de cierre (`ui-check.js` en `PASS`).
+   - Prohibido editar en paralelo archivos compartidos (`showroom.html`, `00_Backlog_Estrategico.md`, `PRODUCT_MASTER_MATRIX.md`, `globals.css`); consolidarlos junto con `mem_session_summary()` en un único paso integrador.
 
 ---
 
