@@ -48,6 +48,7 @@ const KNOWN_FWB_SUB_SKILLS = [
   'business_strategy_and_growth_protocol',
   'concept_synthesis_and_ideation_protocol',
   'data_driven_design_and_experimentation',
+  'live_browser_qa_and_vitals_protocol',
   'personal_impact_report',
   'pricing_and_monetization_protocol',
   'product_health_qbr_protocol',
@@ -220,8 +221,8 @@ function buildGlobalRuleContent(uiCheckScriptPath, userHarnessPath) {
   return `
 # Integración del Sistema Framework Baraldi (FWB) y Autoaprendizaje (Harness²)
 - Framework Baraldi (v${FRAMEWORK_VERSION}) está integrado de forma global en este entorno.
-- Tienes acceso a todas las etapas del Framework Baraldi (Problem Framing, System Analysis, Product Logic, Information Architecture, Interaction Design, Visual Design, Handover & QA, Continuous Discovery & Telemetry y los 16 protocolos de la Toolbox).
-- Cuando el usuario solicite iniciar, alinear o diseñar con Framework Baraldi (mediante los comandos \`/fwb-init\`, \`/fwb-etapa\`, \`/fwb-align\`, \`/fwb-upgrade\`, \`/fwb-backlog\`, \`/fwb-toolbox\`, \`/fwb-evolve\`, \`/fwb-help\` o sus equivalentes naturales), sigue estrictamente la metodología, contratos y protocolos definidos en la skill \`baraldi-framework\`.
+- Tienes acceso a todas las etapas del Framework Baraldi (Problem Framing, System Analysis, Product Logic, Information Architecture, Interaction Design, Visual Design, Handover & QA, Continuous Discovery & Telemetry y los 17 protocolos de la Toolbox).
+- Cuando el usuario solicite iniciar, alinear o diseñar con Framework Baraldi (mediante los comandos \`/fwb-init\`, \`/fwb-etapa\`, \`/fwb-align\`, \`/fwb-upgrade\`, \`/fwb-backlog\`, \`/fwb-toolbox\`, \`/fwb-vitals\`, \`/fwb-evolve\`, \`/fwb-help\` o sus equivalentes naturales), sigue estrictamente la metodología, contratos y protocolos definidos en la skill \`baraldi-framework\`.
 - Persiste el conocimiento y las decisiones de diseño utilizando el servidor de memoria Engram (\`mem_save\`, \`mem_context\`, \`mem_search\`).
 - **Gatillo de aprendizaje en caliente (Hot-Reflection - Harness²):** Cada vez que el usuario corrija un hábito o error de comportamiento de la IA o establezca una preferencia transversal de trabajo durante una conversación, registra esa regla **en ese mismo turno** (sin esperar al cierre de la sesión) en \`${userHarnessPath}\` y en Engram (\`scope: "personal"\`, \`topic_key: "harness/invariant-rule"\`).
 - **Compuerta Determinista de UI (Tool-Call Gate & ui-check P0):** Antes de crear o editar cualquier vista UI (\`.tsx\`, \`.jsx\`, \`.html\`), lee en ese mismo turno (\`read_file\` / \`Read\`) el archivo \`globals.css\` y 1 vista canónica de referencia. Tras editar y antes de responder al usuario, ejecuta por terminal \`node "${uiCheckScriptPath}" <archivos-tocados>\` y corrige cualquier \`[FAIL]\` antes de entregar.
@@ -366,9 +367,15 @@ function configureClaudeCommands() {
     },
     {
       name: 'fwb-toolbox',
-      description: 'Lista los 16 protocolos estratégicos de la Toolbox del Framework Baraldi y aplica el seleccionado.',
+      description: 'Lista los 17 protocolos estratégicos de la Toolbox del Framework Baraldi y aplica el seleccionado.',
       argumentHint: '[nombre-o-numero-protocolo]',
-      body: `Lee \`${skillPathPosix}\` y ejecuta la directiva \`/fwb-toolbox\`.\n\nSi no se especificó protocolo en \`$ARGUMENTS\`, presenta los 16 protocolos estratégicos de la Toolbox y consulta cuál aplicar mediante \`AskUserQuestion\`. Si se especificó (\`$ARGUMENTS\`), carga únicamente ese protocolo desde \`${toolboxDirPosix}/\` y ejecútalo en el proyecto activo.`
+      body: `Lee \`${skillPathPosix}\` y ejecuta la directiva \`/fwb-toolbox\`.\n\nSi no se especificó protocolo en \`$ARGUMENTS\`, presenta los 17 protocolos estratégicos de la Toolbox y consulta cuál aplicar mediante \`AskUserQuestion\`. Si se especificó (\`$ARGUMENTS\`), carga únicamente ese protocolo desde \`${toolboxDirPosix}/\` y ejecútalo en el proyecto activo.`
+    },
+    {
+      name: 'fwb-vitals',
+      description: 'Audita Core Web Vitals (LCP, CLS, INP), accesibilidad real y consola en vivo vía Chrome DevTools MCP.',
+      argumentHint: '[url-o-foco]',
+      body: `Lee \`${skillPathPosix}\` y \`${toolboxDirPosix}/live_browser_qa_and_vitals_protocol/SKILL.md\` y ejecuta una auditoría en vivo en el navegador.\n\n1. Detecta si Chrome DevTools MCP está conectado; si no lo está, informa cómo habilitarlo y ofrece el chequeo estático con \`ui-check.js\`.\n2. Si está disponible, mide LCP, CLS, INP, accesibilidad real en DOM, errores de consola/red (404/500) y contraste contra \`showroom.html\`.\n3. Guarda el informe en \`docs-fwbaraldi/qa/AUDITORIA_LIVE_WEB_VITALS.md\`. Objetivo/URL adicional: $ARGUMENTS`
     },
     {
       name: 'fwb-evolve',
@@ -377,8 +384,8 @@ function configureClaudeCommands() {
     },
     {
       name: 'fwb-help',
-      description: 'Muestra el menú de comandos /fwb-*, las 8 etapas, las 16 herramientas de Toolbox y la North Star del Framework Baraldi.',
-      body: `Lee \`${skillPathPosix}\` y ejecuta la directiva \`/fwb-help\`: muestra de forma clara y directa la tabla de comandos \`/fwb-*\`, las 8 etapas metodológicas, los 16 protocolos de la Toolbox y un resumen de tres líneas de la North Star del Framework Baraldi (v${FRAMEWORK_VERSION}).`
+      description: 'Muestra el menú de comandos /fwb-*, las 8 etapas, las 17 herramientas de Toolbox y la North Star del Framework Baraldi.',
+      body: `Lee \`${skillPathPosix}\` y ejecuta la directiva \`/fwb-help\`: muestra de forma clara y directa la tabla de comandos \`/fwb-*\`, las 8 etapas metodológicas, los 17 protocolos de la Toolbox y un resumen de tres líneas de la North Star del Framework Baraldi (v${FRAMEWORK_VERSION}).`
     }
   ];
 
@@ -640,7 +647,7 @@ Opciones:
     console.log(chalk.green('✓ [Claude Code] Reglas globales vinculadas en: ') + chalk.cyan(claudeMdFile));
 
     const claudeCmdsDir = configureClaudeCommands();
-    console.log(chalk.green('✓ [Claude Code] 9 comandos /fwb-* instalados en: ') + chalk.cyan(claudeCmdsDir));
+    console.log(chalk.green('✓ [Claude Code] 10 comandos /fwb-* instalados en: ') + chalk.cyan(claudeCmdsDir));
 
     const claudeSettingsFile = configureClaudePostEditHook();
     console.log(chalk.green('✓ [Claude Code] Hook automático PostToolUse (ui-check --hook) configurado en: ') + chalk.cyan(claudeSettingsFile));

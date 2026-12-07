@@ -60,6 +60,7 @@ Mapeo transparente entre hosts: `read_file`/`write_file`/`edit_file` <-> `Read`/
    - *Anillo 1 (Core FWB):* Metodología pública en `skills/`.
    - *Anillo 2 (User-Invariant):* `~/.fwbaraldi/user_harness.md` + Engram (`scope: "personal"`, `topic_key: "harness/invariant-rule"`). Ante cualquier corrección transversal del usuario, registrar **en el mismo turno** sin esperar al cierre.
    - *Anillo 3 (Domain Edit):* Reglas del producto en `docs-fwbaraldi/` + Engram (`scope: "project"`).
+5. **Enrutamiento de modelos por rol (Model Routing):** Usar modelo fuerte o con razonamiento profundo para decisiones estratégicas (Etapas 01-03, arquitectura y resolución de contradicciones) y modelo rápido/económico (`flash`/`flash_lite` o equivalente) para subagentes de barrido mecánico, inventarios de archivos, auditorías repetitivas y checklists.
 
 ---
 
@@ -72,7 +73,7 @@ Mapeo transparente entre hosts: `read_file`/`write_file`/`edit_file` <-> `Read`/
   2. Contraste con señal explícita del prompt, o fallback a `mem_context(limit=5)`.
   3. En paralelo: `mem_save_prompt()`, `mem_context(project="[slug]", limit=10)`, leer `docs-fwbaraldi/00_Backlog_Estrategico.md` y `~/.fwbaraldi/user_harness.md`. Ejecutar `mem_search("cierre de sesión OR pendientes")` solo si falta el backlog.
 - **-2 Verificación de versión:** Comparar versión local con `https://raw.githubusercontent.com/leobaraldi96/fwbaraldi/main/package.json`. Si hay versión nueva, alertar en el primer mensaje sugiriendo `/fwb-upgrade`.
-- **-1 Aislamiento `docs-fwbaraldi/` e identidad `.engram`:** Todo entregable no productivo vive exclusivamente en `docs-fwbaraldi/` (Zero-Leakage). Al inicializar un proyecto nuevo, crear `.engram/config.json` (`{"project_name": "...", "project": "..."}`), agregar `.engram/` y `!.engram/config.json` al `.gitignore`, generar `docs-fwbaraldi/README.md` y seguir `00_boot/onboarding_and_retrofit.md`.
+- **-1 Aislamiento `docs-fwbaraldi/` e identidad `.engram`:** Todo entregable no productivo, planilla, CSV o auditoría vive organizado por módulo exclusivamente dentro de `docs-fwbaraldi/<modulo>/` (Zero-Leakage, nunca disperso en raíz ni carpetas temporales). Al inicializar un proyecto nuevo, crear `.engram/config.json` (`{"project_name": "...", "project": "..."}`), agregar `.engram/` y `!.engram/config.json` al `.gitignore`, generar `docs-fwbaraldi/README.md` y seguir `00_boot/onboarding_and_retrofit.md`. En Antigravity, toda configuración global de servidores MCP (como Engram o Chrome DevTools) se lee y escribe en `~/.gemini/config/mcp_config.json` (no en `~/.gemini/antigravity/mcp_config.json`).
 - **0 Carga Just-in-Time:** Consultar `skills/core/00_core_guardrails/SKILL.md` (taxonomía, ergonomía y checklist), `skills/core/00_kalman_guardrail/SKILL.md` (si hay desvío de alcance) y cargar **únicamente** la etapa activa (`skills/methodology/0X_.../SKILL.md`) o protocolo de `skills/toolbox/`.
 
 ### Autonomía por radio de explosión (Blast Radius) y preguntas

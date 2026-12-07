@@ -38,7 +38,7 @@ Cuando el entorno de ejecución cuente con servidores MCP o herramientas de term
 2. **Auditoría de Tipado y Compilación:**
    - Verificar que el chequeo estático de tipos y el build del proyecto pasen con **0 errores** tras cualquier cambio de interfaz o modelo.
 3. **Auditoría de DOM, Consola y Vitales (si hay Browser / DevTools MCP):**
-   - Contrastar la vista renderizada contra `docs-fwbaraldi/06_UI/showroom.html` y `DESIGN.md`, verificando ausencia de errores en consola, recursos rotos (404) y estabilidad de layout (CLS).
+   - Activar `../../toolbox/live_browser_qa_and_vitals_protocol/SKILL.md` para auditar Core Web Vitals reales (LCP, CLS, INP), árbol de accesibilidad WCAG en vivo, errores de consola/red (404/500) y contraste visual de la vista renderizada contra `docs-fwbaraldi/06_UI/showroom.html` y `DESIGN.md`.
 4. **Verificación de entorno de pruebas y almacenamiento de media:**
    - Confirmar contra `SECURITY.md` y `BUSINESS.md` la **cuenta oficial de pruebas** autorizada para mutaciones E2E (evitando contaminar cuentas reales) y verificar que los archivos e imágenes respeten la **política de almacenamiento** acordada (hosting propio vs. bucket cloud).
 
@@ -55,6 +55,7 @@ Para asegurar un cierre de grado industrial, el Agente debe ejecutar los siguien
 6. **Product Knowledge Compiler Protocol (`../../toolbox/product_knowledge_compiler_protocol/SKILL.md`):** Compilación de toda la inteligencia de E01-E07 en `KNOWLEDGE.md`, manuales de ayuda por rol y prompts para copilotos IA (Landing & In-App).
 7. **Jira Tasks Engine (`skills/engines/jira_tasks_engine/SKILL.md`):** Protocolo de creación de tickets estratégicos (Parent/Child). **Último paso del Momento 3** antes del Go/No-Go final.
 8. **Product Launch Protocol (`../../toolbox/product_launch_protocol/SKILL.md`):** Orquestación del despliegue gradual (Interno -> F&F -> Público). Se activa tras la aprobación del Handoff para planificar la salida a producción.
+9. **Live Browser QA and Vitals Protocol (`../../toolbox/live_browser_qa_and_vitals_protocol/SKILL.md`):** Auditoría empírica en navegador (LCP/CLS/INP, A11y en DOM, consola/red y contraste visual) cuando Chrome DevTools MCP está conectado.
 
 ---
 

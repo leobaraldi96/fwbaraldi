@@ -11,6 +11,7 @@ Para eliminar interrogatorios redundantes, al inicializar un proyecto la IA real
 ### A. Setup operativo
 - **Solo-Pilot:** 1 persona operando todo el ciclo (elimina workshops grupales y ceremonias multi-equipo, reemplazándolos por checkpoints ágiles de reflexión).
 - **Equipo / Stakeholders:** Habilita ceremonias formales de alineación y entregables para terceros.
+- **Bitácora mensual de tareas (opcional para consultoría/freelance):** Si el usuario trabaja para un cliente comitente, consultar si desea registrar cada intervención en `docs-fwbaraldi/informes/REGISTRO_TAREAS_YYYY-MM.md` para rendición y facturación.
 
 ### B. Perfil de rigor operativo (Project Rigor Profiling)
 1. **Modo Lean / MVP Express (velocidad pura):**
@@ -44,6 +45,7 @@ Si el Paso -3 no encontró memoria previa o se ejecuta `/fwb-init`:
      > 2. **Creación del Showroom interactivo:** Montar `docs-fwbaraldi/06_UI/showroom.html` con los tokens, botones y estados vigentes.
      > 3. **Mapeo de arquitectura (sitemap / flujos):** Reconstruir el mapa de navegación actual y dependencias ocultas.
      > 4. **Orden de Backlog Estratégico:** Centralizar deudas técnicas y pendientes en `docs-fwbaraldi/00_Backlog_Estrategico.md`.
+     > 5. **Auditoría en vivo en el navegador (si hay Chrome DevTools MCP):** Medir Core Web Vitals (LCP, CLS, INP), errores de consola/red y accesibilidad real con `skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md`.
      > *¿Querés que hagamos una auditoría rápida de interfaz para extraer DESIGN.md y montar el Showroom, o por dónde preferís comenzar?*
 
 ---
@@ -52,7 +54,7 @@ Si el Paso -3 no encontró memoria previa o se ejecuta `/fwb-init`:
 
 Cuando el `Modo de adopción` sea `retrofit`, se activa este flujo mandatorio en lugar de iniciar la Etapa 01 desde cero:
 
-1. **Auditoría de activos existentes (Retrofit Audit):** No sugerir pasos ni crear artefactos nuevos hasta inspeccionar el codebase y documentación previa (PRDs, briefs, specs, Figma).
+1. **Auditoría de activos existentes (Retrofit Audit):** No sugerir pasos ni crear artefactos nuevos hasta inspeccionar el codebase y documentación previa (PRDs, briefs, specs, Figma). Si hay Chrome DevTools MCP disponible, complementar con `skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md` para capturar evidencia en vivo de Web Vitals, consola y accesibilidad.
 2. **Mapeo de equivalencias metodológicas:** Ubicar el estado real del proyecto frente a las 8 etapas del framework para determinar la etapa equivalente actual.
 3. **Identificación de brechas (Gap Analysis):** Detectar qué supuestos críticos o artefactos fundacionales faltan o representan riesgo técnico/de negocio.
 4. **Plan de alineación rápida:** Proponer un plan quirúrgico para cubrir brechas críticas sin reconstruir todo desde cero.

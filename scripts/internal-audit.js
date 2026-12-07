@@ -109,8 +109,8 @@ toolDirs.forEach(dir => {
     }
 });
 
-if (toolboxCount === 16) reportSuccess(`Conteo de Toolbox correcto (16 de 16)`);
-else reportIssue(`Se detectaron ${toolboxCount} herramientas, se esperaban 16.`);
+if (toolboxCount === 17) reportSuccess(`Conteo de Toolbox correcto (17 de 17)`);
+else reportIssue(`Se detectaron ${toolboxCount} herramientas, se esperaban 17.`);
 
 // 3. Check Guardrails
 const guardrails = fs.readFileSync(path.join(rootDir, 'skills', 'core', '00_core_guardrails', 'SKILL.md'), 'utf8');

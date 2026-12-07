@@ -79,7 +79,7 @@ Ninguno de los frameworks anteriores tiene estas características juntas:
 9. **El problema del nivel de madurez resuelto con estructura**: El diseñador académico conoce los modelos teóricos pero no sabe cómo adaptarlos a la velocidad actual. El senior experimentado sabe qué hacer de forma empírica pero no tiene un modelo que lo sostenga estructuradamente. El Framework **le da al académico la experiencia embebida en el proceso, y al senior le da el modelo que le faltaba**.
 10. **Proactividad de Soporte**: El sistema propone proactivamente formatos de alta fidelidad (Landings/Dashboards HTML) cuando la densidad de datos lo requiere, eliminando la pasividad del agente.
 11. **Contratos Vivos de Soberanía (`DESIGN`, `VOICE`, `BUSINESS`, `SECURITY`, `LEGAL`, `UX`, `KNOWLEDGE`)**: El framework genera archivos de "Fuente de Verdad" diseñados específicamente para ser leídos por humanos y otras IAs, garantizando que el diseño, negocio, seguridad y soporte se mantengan blindados e inmutables.
-12. **Arsenal de Toolbox (16 Protocolos)**: Protocolos estratégicos modulares de alta densidad para slicing de epics, triaje de issues, pricing, data-driven design y compilación de conocimiento de producto.
+12. **Arsenal de Toolbox (17 Protocolos)**: Protocolos estratégicos modulares de alta densidad para slicing de epics, triaje de issues, pricing, data-driven design, auditoría Web Vitals en vivo y compilación de conocimiento de producto.
 13. **Verificación de Versión Proactiva (v2.35.0)**: El Framework verifica automáticamente tu versión local contra el repositorio oficial para asegurar que el motor metodológico esté siempre al día.
 14. **Arquitectura Just-in-Time (JIT) & Prompt Caching**: Carga bajo demanda estricta de metodologías y protocolos, reduciendo hasta un 85% el consumo de tokens y acelerando la inferencia en LLMs avanzados (Gemini, Claude, GPT-4) sin saturación de contexto (*Context Rot*).
 15. **Sintaxis XML Estricta para Guardrails**: Restricciones y mandatos de comportamiento estructurados semánticamente en etiquetas XML para máxima adherencia en Claude y Gemini.
@@ -107,7 +107,7 @@ Ninguno de los frameworks anteriores tiene estas características juntas:
 | **06_visual_design_ui** | ✅ Estable | Diseño visual, Tokens y **DESIGN.md**. |
 | **07_handover_qa** | ✅ Estable | Validación final, QA y Product Knowledge Compiler (`KNOWLEDGE.md`). |
 | **08_continuous_discovery_telemetry** | ✅ Estable | Telemetría post-deploy, Data UX por Rol y Bucle a Backlog/E01. |
-| **Toolbox** | ✅ Estable | Arsenal de 16 Protocolos de Ejecución Estratégica. |
+| **Toolbox** | ✅ Estable | Arsenal de 17 Protocolos de Ejecución Estratégica. |
 
 ---
 
@@ -217,7 +217,7 @@ A nivel de infraestructura (LLM Ops), el Framework Baraldi maximiza el rendimien
 
 | Métrica | Valor | Estado |
 |---|---|---|
-| **Eficiencia Actual (v2.35.0)** | **96.50%** | 🟢 Full Release (08/08 Etapas + 16 Protocolos) |
+| **Eficiencia Actual (v2.35.0)** | **96.50%** | 🟢 Full Release (08/08 Etapas + 17 Protocolos) |
 | **Boot Footprint SSOT (`npm run benchmark`)** | **~10.877 tokens** | 🟢 **-57.7%** vs. baseline anterior (~25.716 tokens) |
 | **UI Gatekeeper v3 Recall (`npm run benchmark`)** | **100% (10/10)** | 🟢 **0%** falsos positivos (8/8 tests en `npm test`) |
 | **Engram Engine** | **v1.20.0** | 🟢 20 MCP Tools & BM25 Ranking |
@@ -245,9 +245,9 @@ Si sos un modelo de IA o estás configurando un agente, **LEER PRIMERO:**
 
 ---
 
-## 🧰 El Arsenal de Élite (v2.35.0 - 16 Protocolos)
+## 🧰 El Arsenal de Élite (v2.35.0 - 17 Protocolos)
 
-La Toolbox del Framework Baraldi no es una simple carpeta de utilidades; es un conjunto de **16 protocolos de alto impacto** diseñados para resolver situaciones críticas de producto, negocio y política organizacional.
+La Toolbox del Framework Baraldi no es una simple carpeta de utilidades; es un conjunto de **17 protocolos de alto impacto** diseñados para resolver situaciones críticas de producto, negocio y política organizacional.
 
 | Skill | Nombre | Propósito Estratégico |
 | :--- | :--- | :--- |
@@ -267,6 +267,7 @@ La Toolbox del Framework Baraldi no es una simple carpeta de utilidades; es un c
 | **14** | **Systemic Issue Triage Protocol** | Triaje sistémico, resolución por causa raíz y Over-Engineering Test. |
 | **15** | **Strategic Epic Slicing Protocol** | Desglose estructurado de iniciativas en Epics e historias hijas con diagramas Mermaid para Jira/Linear/GitHub. |
 | **16** | **Product Knowledge Compiler Protocol** | Compilación de artefactos E01-E07 en Base de Conocimiento viva (`KNOWLEDGE.md`), manuales de usuario por rol y prompts de contexto RAG para Asistentes de IA. |
+| **17** | **Live Browser QA and Vitals Protocol** | Auditoría empírica en vivo vía Chrome DevTools MCP (LCP, CLS, INP, accesibilidad real en DOM, consola/red 404 y contraste contra `showroom.html`). |
 
 ---
 
@@ -297,11 +298,12 @@ fwbaraldi/
 │   │   ├── 07_handover_qa/                 ← Hardened v2.35.0
 │   │   └── 08_continuous_discovery_telemetry/ ← Telemetría y Data UX v2.35.0
 │   │
-│   └── toolbox/                            ← Tu arsenal estratégico (16 Protocolos)
+│   └── toolbox/                            ← Tu arsenal estratégico (17 Protocolos)
 │       ├── advanced_prioritization_protocol/
 │       ├── business_strategy_and_growth_protocol/
 │       ├── concept_synthesis_and_ideation_protocol/
 │       ├── data_driven_design_and_experimentation/
+│       ├── live_browser_qa_and_vitals_protocol/
 │       ├── personal_impact_report/
 │       ├── pricing_and_monetization_protocol/
 │       ├── product_health_qbr_protocol/
@@ -369,7 +371,7 @@ npx github:leobaraldi96/fwbaraldi
 2. Desplegar el framework como **1 única Skill Global** simultáneamente en **Antigravity (`~/.gemini/config/skills/baraldi-framework/`)**, en **Claude Code (`~/.claude/skills/baraldi-framework/`)** y en el paquete maestro (`~/.fwbaraldi/package/`), limpiando automáticamente cualquier sub-skill o copia huérfana.
 3. Inicializar tu **Arnés Evolutivo Personal (`~/.fwbaraldi/user_harness.md`)** en la primera instalación y **preservarlo intacto** ante cualquier actualización futura del framework.
 4. Configurar de forma segura el servidor MCP `engram` tanto en `~/.gemini/config/mcp_config.json` (Antigravity) como en `~/.claude.json` (Claude Code).
-5. Vincular las reglas operativas globales y la compuerta `ui-check.js` en `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md`, instalar los **9 comandos nativos `/fwb-*`** (`fwb-init`, `fwb-lean`, `fwb-etapa`, `fwb-align`, `fwb-upgrade`, `fwb-backlog`, `fwb-toolbox`, `fwb-evolve`, `fwb-help`) en `~/.claude/commands/` y registrar automáticamente el hook `PostToolUse` (`Write|Edit -> ui-check.js --hook`) en `~/.claude/settings.json`.
+5. Vincular las reglas operativas globales y la compuerta `ui-check.js` en `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md`, instalar los **10 comandos nativos `/fwb-*`** (`fwb-init`, `fwb-lean`, `fwb-etapa`, `fwb-align`, `fwb-upgrade`, `fwb-backlog`, `fwb-toolbox`, `fwb-vitals`, `fwb-evolve`, `fwb-help`) en `~/.claude/commands/` y registrar automáticamente el hook `PostToolUse` (`Write|Edit -> ui-check.js --hook`) en `~/.claude/settings.json`.
 
 **Comandos CLI clave disponibles:**
 ```bash

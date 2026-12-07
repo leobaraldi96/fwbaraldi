@@ -34,7 +34,7 @@ Guiar al equipo de producto a través de fases estructuradas de descubrimiento, 
 
 ---
 
-## Toolbox Estratégica (16 Protocolos Modulares Bajo Demanda)
+## Toolbox Estratégica (17 Protocolos Modulares Bajo Demanda)
 Cargar exclusivamente el protocolo solicitado por el usuario o requerido por el contexto:
 1.  **Stakeholder Narrative Strategy:** `skills/toolbox/stakeholder_narrative_strategy/SKILL.md`
 2.  **Advanced Prioritization Protocol:** `skills/toolbox/advanced_prioritization_protocol/SKILL.md`
@@ -52,6 +52,7 @@ Cargar exclusivamente el protocolo solicitado por el usuario o requerido por el 
 14. **Systemic Issue Triage Protocol:** `skills/toolbox/systemic_issue_triage_protocol/SKILL.md`
 15. **Strategic Epic Slicing Protocol:** `skills/toolbox/strategic_epic_slicing_protocol/SKILL.md`
 16. **Product Knowledge Compiler Protocol:** `skills/toolbox/product_knowledge_compiler_protocol/SKILL.md`
+17. **Live Browser QA and Vitals Protocol:** `skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md`
 
 ---
 
@@ -64,6 +65,7 @@ Como agente de IA operando el framework, debes reconocer y ejecutar inmediatamen
 *   `/fwb-upgrade` (o `"upgrade fwb"`, o `/upgrade` en Antigravity) -> Lee `docs-fwbaraldi/.UPGRADE_REPORT.md` e inicia la Refactorización Guiada. OBLIGATORIO: 1) Aconsejar backup de `docs-fwbaraldi` (ofrecer instrucciones manuales o hacerlo por consola). 2) Mostrar un plan detallado de qué se modificará. 3) Refactorizar archivo por archivo preservando 100% del valor original y esperando el "OK" humano en cada paso. NUNCA tocar código fuera de `docs-fwbaraldi`.
 *   `/fwb-backlog` (o `"backlog fwb"`, `/backlog`) -> Lee, analiza y resume de forma priorizada el estado actual de `00_Backlog_Estrategico.md`.
 *   `/fwb-toolbox` (o `"toolbox fwb"`, `/toolbox`) -> Lista las herramientas estratégicas disponibles y solicita al usuario cuál de ellas desea aplicar al proyecto.
+*   `/fwb-vitals` (o `"auditar web vitals"`, `"auditoría en navegador"`) -> Ejecuta `skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md` usando Chrome DevTools MCP para auditar Core Web Vitals (LCP, CLS, INP), accesibilidad real en DOM, consola/red 404 y contraste contra `showroom.html`.
 *   `/fwb-evolve` (o `"evolucionar fwb"`, `/evolve`) -> Activa el **Protocolo de Evolución Recursiva del Arnés (Harness²)**:
     1. *En el proyecto de un usuario:* Audita las correcciones y hallazgos recientes de la sesión, separa las reglas de dominio (*Domain Edits* -> contratos locales `docs-fwbaraldi/`) de las lecciones transversales del usuario (*User-Invariant Edits* -> `~/.fwbaraldi/user_harness.md` y Engram `scope: "personal"`).
     2. *En el repositorio fuente del Framework Baraldi:* Busca en Engram (`all_projects=true`, `topic_key: "harness/invariant-rule"`) y en `~/.fwbaraldi/user_harness.md` todas las lecciones empíricas acumuladas en proyectos reales, las abstrae de forma 100% agnóstica y presenta una tabla de candidatas para promoverlas al Core público del framework.
