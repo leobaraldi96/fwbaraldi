@@ -4,7 +4,7 @@ description: >
   Protocolo integral para la orquestación técnica (Runbook) y comercial (GTM) de lanzamientos.
   Asegura estabilidad operativa y máximo impacto mediante comunicación segmentada y gestión de crisis.
 keywords: launch, runbook, GTM, comunicación, deploy, QA, Go/No-Go, rollback, métricas
-version: "2.35.0"
+version: "2.36.0"
 ---
 
 # Protocolo de Lanzamiento y GTM (Go-to-Market)
@@ -85,4 +85,4 @@ Definir eventos de tracking para medir:
 4. **Post-Launch Analytics Spec:** Listado de eventos y dashboards esperados.
 
 ---
-*Framework Baraldi v2.35.0 · Orquestación de Lanzamientos*
+*Framework Baraldi v2.36.0 · Orquestación de Lanzamientos*

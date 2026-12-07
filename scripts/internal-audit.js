@@ -226,7 +226,7 @@ allSkillMdFiles.forEach(filePath => {
         reportIssue(`Guiones largos prohibidos (em-dash / en-dash) detectados en ${relPath}`);
         subFileIssues++;
     }
-    if (/2\.(28|29|30|31|32|33|34)\.\d+/.test(content)) {
+    if (/2\.(28|29|30|31|32|33|34|35)\.\d+/.test(content)) {
         reportIssue(`Versión desactualizada detectada en ${relPath} (se esperaba ${currentVersion})`);
         subFileIssues++;
     }
@@ -260,7 +260,7 @@ rootMdFiles.forEach(filePath => {
         reportIssue(`Archivo de raíz '${fileName}' no incluye la versión actual (${currentVersion})`);
         rootFileIssues++;
     }
-    if ((/v2\.(26|27|28|29|30|31|32|33|34)\.\d+/.test(content)) && fileName !== 'README.md') {
+    if ((/v2\.(26|27|28|29|30|31|32|33|34|35)\.\d+/.test(content)) && fileName !== 'README.md') {
         reportIssue(`Archivo de raíz '${fileName}' contiene referencias a versiones obsoletas`);
         rootFileIssues++;
     }

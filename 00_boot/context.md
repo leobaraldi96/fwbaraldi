@@ -1,4 +1,4 @@
-# Framework Baraldi - Boot Context (v2.35.0)
+# Framework Baraldi - Boot Context (v2.36.0)
 
 > **Ancla estática SSOT:** Punto de entrada obligatorio. Define identidad, reglas invariantes, protocolo de arranque y ejecución. Lee este archivo antes de responder el primer mensaje.
 
@@ -109,4 +109,4 @@ Mapeo transparente entre hosts: `read_file`/`write_file`/`edit_file` <-> `Read`/
 - **Escenario B (Proyecto nuevo / `/fwb-init` / `retrofit`):** Leer `00_boot/onboarding_and_retrofit.md` y ejecutar censo no-invasivo + calibración unificada (`ask_question`) o auditoría Retrofit.
 
 ---
-*Framework Baraldi v2.35.0 · context.md · Boot Layer 00 (SSOT)*
+*Framework Baraldi v2.36.0 · context.md · Boot Layer 00 (SSOT)*

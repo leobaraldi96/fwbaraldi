@@ -1,6 +1,6 @@
-# Framework Baraldi - Backlog Estratégico (v2.35.0)
-Última Actualización: 2026-11-29
-Estado: **Sistema Totalmente Hardened (v2.35.0) · Omnipresente (Antigravity + Claude Code) & Harness² Ready**
+# Framework Baraldi - Backlog Estratégico (v2.36.0)
+Última Actualización: 2026-12-07
+Estado: **Sistema Totalmente Hardened (v2.36.0) · Omnipresente (Antigravity + Claude Code) & Harness² Ready**
 
 > **Propósito:** Centralizar el scope futuro, las etapas en desarrollo (WIP) y las ideas de mejora sistémica para evitar el Scope Creep durante las sesiones actuales.
 > **Disciplina:** Revisar este archivo al inicio de cada sesión (Boot Step -3).
@@ -21,7 +21,7 @@ Estado: **Sistema Totalmente Hardened (v2.35.0) · Omnipresente (Antigravity + C
 - [x] Etapa 08: Continuous Discovery & Data Intelligence (Telemetría, Data UX y Bucle a E01)
 
 ### 🟢 Toolbox & Tech Guardrails
-- **Estado:** ✅ HARDENED & EXPANDIDO (v2.35.0)
+- **Estado:** ✅ HARDENED & EXPANDIDO (v2.36.0)
 - [x] Consolidación de Skills de Alta Densidad (17 Protocolos).
 - [x] Integración de `product_knowledge_compiler_protocol` y plantilla `KNOWLEDGE.md`.
 - [x] Purga de Tech Guardrails: Foco 100% agnóstico en Lógica y Diseño.
@@ -40,8 +40,8 @@ Estado: **Sistema Totalmente Hardened (v2.35.0) · Omnipresente (Antigravity + C
 - [x] **Living Showroom UI Hub & Dev Specs (`showroom.html`)**: Vista viva panorámica, interactiva y documentada para desarrolladores con snippets copiables, tablas de props y estados funcionales en sincronía activa con `DESIGN.md`.
 - [x] **Gobernanza por Blast Radius & Data-to-UI Lineage**: Calibración de autonomía para modelos de frontera y validación de los 5 eslabones del dato.
 - [x] **Harness² Recursive Intelligence (3 Anillos & `/fwb-evolve`)**: Bucle *Propose -> Probe -> Compose*, aprendizaje local por usuario en `~/.fwbaraldi/user_harness.md` (`scope: "personal"`) y separación de *Domain Edits* vs. *User-Invariant Edits*.
-- [x] **Omnipresencia Multi-Agente (Antigravity + Claude Code) & UI Gatekeeper Zero-Dep (`v2.35.0`)**: Instalación unificada en ambos entornos, generación de los 10 comandos `/fwb-*` en `~/.claude/commands/`, matriz de equivalencia de herramientas y linter `ui-check.js` sin dependencias externas con bloqueo de arbitrarios JIT, `<style>` empotrados y emojis en UI.
-- [x] **Live Browser QA, Model Routing y Empaquetado CLI (`v2.35.0`)**: Protocolo `live_browser_qa_and_vitals_protocol` (`/fwb-vitals` vía Chrome DevTools MCP para LCP/CLS/INP, A11y DOM y consola), enrutamiento de modelos por rol en subagentes, fix de `bin` (`baraldi-framework` + alias corto `fwb`) y `"files"` en `package.json`.
+- [x] **Omnipresencia Multi-Agente (Antigravity + Claude Code) & UI Gatekeeper Zero-Dep (`v2.36.0`)**: Instalación unificada en ambos entornos, generación de los 10 comandos `/fwb-*` en `~/.claude/commands/`, matriz de equivalencia de herramientas y linter `ui-check.js` sin dependencias externas con bloqueo de arbitrarios JIT, `<style>` empotrados y emojis en UI.
+- [x] **Live Browser QA, Model Routing y Empaquetado CLI (`v2.36.0`)**: Protocolo `live_browser_qa_and_vitals_protocol` (`/fwb-vitals` vía Chrome DevTools MCP para LCP/CLS/INP, A11y DOM y consola), enrutamiento de modelos por rol en subagentes, compatibilidad Swarm-Ready, fix de `bin` (`baraldi-framework` + alias corto `fwb`) y `"files"` en `package.json`.
 - [ ] **Automatización de Memoria**: Refinar los "Save Nudges" de Engram para que sugieran resúmenes basados en hitos del backlog.
 
 ---
@@ -54,4 +54,4 @@ Estado: **Sistema Totalmente Hardened (v2.35.0) · Omnipresente (Antigravity + C
 
 ---
 
-*Última actualización: 2026-11-29 · Sincronizado con v2.35.0*
+*Última actualización: 2026-12-07 · Sincronizado con v2.36.0*

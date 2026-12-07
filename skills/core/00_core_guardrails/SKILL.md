@@ -4,7 +4,7 @@ description: >
   Reglas de disciplina operativa, taxonomía de carpetas, seguridad de directorios externos,
   ergonomía cognitiva y barandas de contención del Framework Baraldi.
   Trigger: SIEMPRE activo. Consultar ante cambios en estructura, entregables o higiene documental.
-version: "2.35.0"
+version: "2.36.0"
 ---
 
 # Capa 00 - Core guardrails (barandas de contención)
@@ -113,4 +113,4 @@ Registrar proactivamente ideas laterales fuera de la etapa actual en `docs-fwbar
 - [ ] Gobernanza por Blast Radius respetada y, si se tocó UI/datos, `ui-check.js` en `PASS`, 5 eslabones verificados y enlace al Showroom entregado.
 
 ---
-*Framework Baraldi v2.35.0 · Core Guardrails*
+*Framework Baraldi v2.36.0 · Core Guardrails*

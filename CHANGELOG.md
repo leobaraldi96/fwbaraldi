@@ -5,6 +5,19 @@ Todas las actualizaciones destacadas de este proyecto se documentarán en este a
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/), 
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
 
+## [2.36.0] - 2026-12-07
+
+### Live Browser QA & Web Vitals (Chrome DevTools MCP), Model Routing, Swarm-Ready y CLI `fwb`
+- **Protocolo `live_browser_qa_and_vitals_protocol` (Toolbox #17) y comando `/fwb-vitals`:**
+  - Auditoría empírica condicional en navegador real vía Chrome DevTools MCP con 5 módulos: Core Web Vitals (LCP, CLS, INP), árbol de accesibilidad WCAG en DOM, errores de consola/red (404/500), cookies/memoria bajo demanda y contraste visual contra `docs-fwbaraldi/06_UI/showroom.html` y `DESIGN.md`.
+  - Integrado en Etapa 07 (`07_handover_qa/SKILL.md`), Onboarding Retrofit (`00_boot/onboarding_and_retrofit.md`), `SKILL.md`, `README.md` y `scripts/install.js` (10 comandos nativos `/fwb-*` en Claude Code), generando entregable en `docs-fwbaraldi/qa/AUDITORIA_LIVE_WEB_VITALS.md` y registro en `MAPA_DE_ARTEFACTOS.md`.
+- **Distribución `npx` y alias corto `fwb` (`package.json`):**
+  - Agregado `"baraldi-framework": "./scripts/install.js"` en `bin` para que `npx github:leobaraldi96/fwbaraldi` resuelva directo sin error, junto al alias corto `"fwb": "./scripts/install.js"` para uso diario (`fwb ui-check`, `fwb evolve`, `fwb backup`).
+  - Declarada lista blanca `"files"` en `package.json` para eliminar la advertencia de `.npmignore` y aligerar la descarga desde GitHub.
+- **Model Routing, compatibilidad Swarm-Ready y promoción de aprendizajes (`00_boot/context.md`, `00_boot/onboarding_and_retrofit.md`):**
+  - Incorporado enrutamiento de modelos por rol en subagentes estándar (modelo fuerte para estrategia E01-E03 y arquitectura; modelo rápido para barridos y checklists) y 3 reglas de convivencia Swarm-Ready para sesiones `/swarm`.
+  - Promovidas al Core la ruta global oficial de servidores MCP en Antigravity (`~/.gemini/config/mcp_config.json`), la organización modular obligatoria en `docs-fwbaraldi/<modulo>/` y la bitácora mensual opcional de consultoría (`docs-fwbaraldi/informes/REGISTRO_TAREAS_YYYY-MM.md`).
+
 ## [2.35.0] - 2026-11-29
 
 ### Compuertas mecánicas de frontend (v3), Dieta SSOT de arranque, Hooks nativos y Benchmark real
@@ -26,10 +39,6 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
   - Incorporada la **Ruta Express (`/fwb-lean`)** de 15 minutos en `README.md`, `SKILL.md`, `00_boot/onboarding_and_retrofit.md` y como 9° comando nativo en `scripts/install.js` (`fwb-lean.md`), para validar landings/MVPs sin burocracia conservando las barreras técnicas de UI.
   - Actualizados `README.md` (badge `2.35.0`, métricas de benchmark, estructura completa con `00_boot/onboarding_and_retrofit.md` y nuevos scripts, hook `PostToolUse` y CLI), `DOCUMENTACION_IA.md`, `ARQUITECTURA_CORE.md`, `MAPA_DE_ARTEFACTOS.md`, `SECURITY.md`, `NO_ENTIENDO_NADA.md` y el bloque `--help` de `scripts/install.js`.
   - Actualizado `scripts/bump-footers.js` para sincronizar automáticamente el badge de versión en `README.md` y el ancla de instalación en `NO_ENTIENDO_NADA.md`.
-- **Live Browser QA & Web Vitals, Model Routing y empaquetado CLI (`package.json`, `00_boot/context.md`, Toolbox #17):**
-  - **Protocolo `live_browser_qa_and_vitals_protocol` y comando `/fwb-vitals`:** Auditoría en vivo condicional vía Chrome DevTools MCP (Core Web Vitals LCP/CLS/INP, A11y en DOM, consola/red 404, cookies/memoria y contraste visual contra `showroom.html`), integrada en Etapa 07 y Retrofit (`docs-fwbaraldi/qa/AUDITORIA_LIVE_WEB_VITALS.md`). Eleva la Toolbox a 17 protocolos y los comandos nativos `/fwb-*` en Claude Code a 10.
-  - **Fix de distribución `npx` y alias corto `fwb`:** Agregados `"baraldi-framework"` y `"fwb"` en `bin` de `package.json` junto con la lista blanca `"files"` para eliminar la advertencia de `.npmignore` y aligerar la descarga desde GitHub.
-  - **Enrutamiento de modelos por rol y promoción de aprendizajes (`00_boot/context.md` y `onboarding_and_retrofit.md`):** Regla de Model Routing en subagentes (modelo fuerte para estrategia E01-E03, modelo rápido para barridos y checklists), organización modular en `docs-fwbaraldi/<modulo>/`, ruta oficial MCP de Antigravity (`~/.gemini/config/mcp_config.json`) y bitácora mensual opcional de consultoría.
 
 ## [2.34.0] - 2026-11-29
 
