@@ -373,12 +373,12 @@ npx github:leobaraldi96/fwbaraldi
 4. Configurar de forma segura el servidor MCP `engram` tanto en `~/.gemini/config/mcp_config.json` (Antigravity) como en `~/.claude.json` (Claude Code).
 5. Vincular las reglas operativas globales y la compuerta `ui-check.js` en `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md`, instalar los **10 comandos nativos `/fwb-*`** (`fwb-init`, `fwb-lean`, `fwb-etapa`, `fwb-align`, `fwb-upgrade`, `fwb-backlog`, `fwb-toolbox`, `fwb-vitals`, `fwb-evolve`, `fwb-help`) en `~/.claude/commands/` y registrar automáticamente el hook `PostToolUse` (`Write|Edit -> ui-check.js --hook`) en `~/.claude/settings.json`.
 
-**Comandos CLI clave disponibles:**
+**Comandos CLI clave disponibles (`fwb` o `fwbaraldi`):**
 ```bash
-fwbaraldi ui-check --preflight   # Inventario CSS, layouts y vistas hermanas previo a maquetar
-fwbaraldi ui-check               # Validación determinista v3 de vistas modificadas
-fwbaraldi evolve                 # Lecciones pendientes en user_harness.md y escáner anti-secretos
-fwbaraldi benchmark              # Medición real de boot footprint y recall determinista
+fwb ui-check --preflight         # Inventario CSS, layouts y vistas hermanas previo a maquetar
+fwb ui-check                     # Validación determinista v3 de vistas modificadas
+fwb evolve                       # Lecciones pendientes en user_harness.md y escáner anti-secretos
+fwb benchmark                    # Medición real de boot footprint y recall determinista
 npm test                         # Suite automatizada de ui-check.test.js
 ```
 

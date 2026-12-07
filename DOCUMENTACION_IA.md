@@ -49,7 +49,7 @@ fwbaraldi/
 │   │   ├── 07_handover_qa/           <- Hardened v2.35.0 (SDD Review Path + Live Env Audit)
 │   │   └── 08_continuous_discovery_telemetry/ <- Telemetría y Data UX v2.35.0
 │   │
-│   └── toolbox/                      <- Arsenal de 16 protocolos estratégicos (v2.35.0)
+│   └── toolbox/                      <- Arsenal de 17 protocolos estratégicos (v2.35.0)
 │
 ├── templates/                        <- Suite de Contratos Vivos de Soberanía
 │   ├── business_md.md
@@ -104,7 +104,7 @@ Si un usuario te pide: *"Leé este repositorio de GitHub e instalá el Framework
 ├── .claude/
 │   ├── CLAUDE.md                      <- Regla de integración global FWB y ruta absoluta a ui-check.js
 │   ├── settings.json                  <- Hook automático PostToolUse (Write|Edit -> ui-check.js --hook)
-│   ├── commands/                      <- 9 comandos nativos /fwb-* (fwb-init.md, fwb-lean.md, fwb-etapa.md, etc.)
+│   ├── commands/                      <- 10 comandos nativos /fwb-* (fwb-init.md, fwb-lean.md, fwb-vitals.md, etc.)
 │   └── skills/
 │       └── baraldi-framework/         <- ÚNICA carpeta de FWB en .claude/skills/
 └── .gemini/config/
@@ -128,7 +128,7 @@ Si un usuario te pide: *"Leé este repositorio de GitHub e instalá el Framework
 1. **Engram MCP:** descargar el binario `engram` oficial en `~/.fwbaraldi/bin/` y registrarlo en `~/.gemini/config/mcp_config.json` y en `~/.claude.json` bajo `mcpServers.engram`.
 2. **Arnés evolutivo del usuario (`Harness²`):** si `~/.fwbaraldi/user_harness.md` no existe, copiar `templates/user_harness.md` hacia `~/.fwbaraldi/user_harness.md`. Si ya existe, **preservarlo intacto sin sobrescribirlo** para no perder el aprendizaje acumulado del usuario.
 3. **Skill global omnipresente:** sincronizar el orquestador en `~/.gemini/config/skills/baraldi-framework`, `~/.claude/skills/baraldi-framework` y `~/.fwbaraldi/package`.
-4. **Reglas globales y comandos `/fwb-*`:** actualizar `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md` con rutas absolutas normalizadas, y generar los 9 comandos `/fwb-*` en `~/.claude/commands/`.
+4. **Reglas globales y comandos `/fwb-*`:** actualizar `~/.gemini/config/AGENTS.md` y `~/.claude/CLAUDE.md` con rutas absolutas normalizadas, y generar los 10 comandos `/fwb-*` en `~/.claude/commands/`.
 5. **Hook automático `PostToolUse` (Claude Code):** registrar de forma segura en `~/.claude/settings.json` el hook `ui-check.js --hook` sobre `Write|Edit` para validar archivos UI automáticamente al guardar.
 
 ### 💾 Protocolo de salvaguarda de memoria y arnés (formateo / migración)

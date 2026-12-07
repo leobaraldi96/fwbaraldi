@@ -26,6 +26,10 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
   - Incorporada la **Ruta Express (`/fwb-lean`)** de 15 minutos en `README.md`, `SKILL.md`, `00_boot/onboarding_and_retrofit.md` y como 9° comando nativo en `scripts/install.js` (`fwb-lean.md`), para validar landings/MVPs sin burocracia conservando las barreras técnicas de UI.
   - Actualizados `README.md` (badge `2.35.0`, métricas de benchmark, estructura completa con `00_boot/onboarding_and_retrofit.md` y nuevos scripts, hook `PostToolUse` y CLI), `DOCUMENTACION_IA.md`, `ARQUITECTURA_CORE.md`, `MAPA_DE_ARTEFACTOS.md`, `SECURITY.md`, `NO_ENTIENDO_NADA.md` y el bloque `--help` de `scripts/install.js`.
   - Actualizado `scripts/bump-footers.js` para sincronizar automáticamente el badge de versión en `README.md` y el ancla de instalación en `NO_ENTIENDO_NADA.md`.
+- **Live Browser QA & Web Vitals, Model Routing y empaquetado CLI (`package.json`, `00_boot/context.md`, Toolbox #17):**
+  - **Protocolo `live_browser_qa_and_vitals_protocol` y comando `/fwb-vitals`:** Auditoría en vivo condicional vía Chrome DevTools MCP (Core Web Vitals LCP/CLS/INP, A11y en DOM, consola/red 404, cookies/memoria y contraste visual contra `showroom.html`), integrada en Etapa 07 y Retrofit (`docs-fwbaraldi/qa/AUDITORIA_LIVE_WEB_VITALS.md`). Eleva la Toolbox a 17 protocolos y los comandos nativos `/fwb-*` en Claude Code a 10.
+  - **Fix de distribución `npx` y alias corto `fwb`:** Agregados `"baraldi-framework"` y `"fwb"` en `bin` de `package.json` junto con la lista blanca `"files"` para eliminar la advertencia de `.npmignore` y aligerar la descarga desde GitHub.
+  - **Enrutamiento de modelos por rol y promoción de aprendizajes (`00_boot/context.md` y `onboarding_and_retrofit.md`):** Regla de Model Routing en subagentes (modelo fuerte para estrategia E01-E03, modelo rápido para barridos y checklists), organización modular en `docs-fwbaraldi/<modulo>/`, ruta oficial MCP de Antigravity (`~/.gemini/config/mcp_config.json`) y bitácora mensual opcional de consultoría.
 
 ## [2.34.0] - 2026-11-29
 

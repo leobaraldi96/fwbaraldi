@@ -25,6 +25,7 @@ Estos archivos viven en la carpeta **`docs-fwbaraldi/`** y son transversales a t
 | **`UX.md`** | Contrato de Ergonomía e Interacción. | Consúltalo para definir tiempos de carga, feedback de botones y estados vacíos. | Asegura una experiencia de usuario fluida, predecible y sin callejones sin salida. | Tiempos de feedback, filosofía Optimistic UI, dimensiones táctiles y Zero Dead-Ends. |
 | **`KNOWLEDGE.md`** | Base de Conocimiento y Manual Vivo del Producto. | Impórtalo en tu centro de ayuda o inyéctalo en Copilotos IA. | Elimina el "Handoff Ciego" de CX y habilita soporte contextual RAG inmediato. | FAQ comercial, glosario oficial, guías por rol y matriz de resolución de errores. |
 | **`~/.fwbaraldi/user_harness.md`** | Arnés Evolutivo Personal del Usuario (Anillo 2 - Harness²). | Vive fuera del proyecto en tu máquina local y se carga en paralelo en cada sesión. | Acumula tus heurísticas transversales de arquitectura, UX/UI y correcciones recurrentes sin contaminar el proyecto ni perderse al actualizar el framework. | Heurísticas de arquitectura, estándares de UI/UX, reglas de stack y antipatrones aprendidos contigo. |
+| **`docs-fwbaraldi/informes/REGISTRO_TAREAS_YYYY-MM.md`** | Bitácora mensual de tareas (opcional para consultoría/freelance). | Activable en `/fwb-init` para proyectos con cliente comitente. | Facilita la rendición de cuentas y facturación mensual sin mezclar notas en carpetas temporales. | Fecha, categoría, descripción de la tarea e impacto operativo/de negocio. |
 
 ---
 
@@ -83,6 +84,7 @@ Estos archivos viven en la carpeta **`docs-fwbaraldi/`** y son transversales a t
 
 *   **Completeness Audit:** Checklist de que no falta ningún estado, pantalla o caso de borde.
 *   **WCAG A11y Audit:** Certificación de que el producto es accesible (colores, tamaños, lectores de pantalla).
+*   **Auditoría Live Web Vitals (`docs-fwbaraldi/qa/AUDITORIA_LIVE_WEB_VITALS.md`):** Informe empírico vía Chrome DevTools MCP (`/fwb-vitals`) con métricas reales de LCP/CLS/INP, árbol A11y en DOM, consola/red 404 y contraste visual contra `showroom.html`.
 *   **Jira Tasks / Backlog:** Transformación de todo lo anterior en tickets de trabajo listos para el equipo de desarrollo.
 
 ### 🚀 Fase: Post-Entrega & Go-To-Market (Lanzamiento Gradual)
