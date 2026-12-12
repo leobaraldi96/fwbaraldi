@@ -1,34 +1,21 @@
 ---
 name: core-guardrails
 description: >
-  Reglas de disciplina operativa, taxonomía de carpetas, seguridad de directorios externos,
-  ergonomía cognitiva y barandas de contención del Framework Baraldi.
-  Trigger: SIEMPRE activo. Consultar ante cambios en estructura, entregables o higiene documental.
-version: "2.36.0"
+  Reglas de disciplina documental, taxonomía de carpetas (Zero-Leakage),
+  inmunidad de referencias externas y ergonomía de entregables del Framework Baraldi.
+  Trigger: Al crear o auditar documentación en docs-fwbaraldi/ o revisar higiene de entregables.
+version: "3.0.0"
 ---
 
-# Capa 00 - Core guardrails (barandas de contención)
+# Capa 00 - Core guardrails (disciplina documental)
 
-> **Objetivo:** Proteger el proyecto contra la desorganización, la fuga de archivos, la obsolescencia documental y el ruido técnico. Las leyes de identidad, comportamiento, Triple Aduana, Tailwind v4+ por defecto y autonomía por impacto residen en su fuente única (`00_boot/context.md`).
+> **Objetivo:** Proteger el proyecto contra la desorganización, la fuga de archivos fuera de `docs-fwbaraldi/`, el ruido técnico y la exposición comercial indebida. Las reglas operativas de identidad, UI y ejecución residen en su fuente única (`00_boot/context.md`).
 
-## 0. Inmunidad del núcleo y referencias externas (SSOT en `00_boot/context.md`)
+## 1. Inmunidad del núcleo y referencias externas
 
-<core_self_protection>
 - **Prohibición de modificación del motor desde proyectos:** Si operás en un producto, está prohibido editar archivos dentro de `.../skills/baraldi-framework/`. Ante mejoras al motor, notificar al usuario para abrir el repo fuente del framework.
 - **Inmunidad Read-Only P0 en carpetas externas:** Toda ruta externa provista como referencia es 100% solo lectura; todo output va exclusivamente a `docs-fwbaraldi/`.
-- **Reglas operativas invariantes:** Regidas por `00_boot/context.md` (no matar `npm run dev` activo y arrancar solo si está caído, inmunidad de supresiones y ediciones manuales, modo diagnóstico read-only, prohibición P0 de `git commit`/`git push`).
-</core_self_protection>
-
-## Inteligencia adaptativa (Bridge Architecture)
-- Consultar `skills/toolbox/` bajo demanda según el perfil calibrado en `/fwb-init` (*Solo-Pilot* elimina workshops grupales y los convierte en checkpoints ágiles; *Equipo* habilita ceremonias completas).
-
----
-
-## 1. Alineación de documentación (Docs-Alignment)
-
-- **UTF-8 puro sin BOM y sincronía atómica:** Prohibido usar comandos de reemplazo masivo que corrompan tildes o ñ. Todo cambio de versión se replica simultáneamente en `package.json`, `README.md`, `ARQUITECTURA_CORE.md`, `DOCUMENTACION_IA.md`, `CHANGELOG.md`, `00_boot/context.md` y `skills/`.
-- **Ley de no-degradación sistémica (Anti-Data Pruning):** Queda **TERMINANTEMENTE PROHIBIDO** eliminar, resumir o "limpiar" secciones de documentación con filosofía, principios o especificaciones técnicas. Toda actualización es **ADITIVA** o de **REEMPLAZO ENRIQUECEDOR**; si algo es obsoleto, consultar antes de borrar y limpiar referencias rotas.
-- **Inmunidad del mapa (README Map Integrity):** Queda prohibido resumir, podar o simplificar la sección "Estructura del Repositorio" en el README.
+- **Inmunidad del mapa (README Map Integrity):** Queda prohibido resumir, podar o simplificar la sección "Estructura del Repositorio" en el `README.md`.
 - **Estado real, no deseado:** Documentar exclusivamente comportamiento actual y verificado.
 
 ---
@@ -42,9 +29,9 @@ version: "2.36.0"
 
 ## 3. Aislamiento de output y taxonomía de carpetas (Zero-Leakage)
 
-**REGLA DE ORO:** Si un archivo no va a producción, va a `docs-fwbaraldi/`. El código del entregable permanece 100% puro.
+**Regla de oro:** Si un archivo no va a producción, va a `docs-fwbaraldi/`. El código del entregable permanece puro y nunca se dejan archivos sueltos en raíz ni carpetas temporales (`scratch`).
 
-```
+```text
 docs-fwbaraldi/
 ├── README.md                          <- Manual de utilidad y perfil de rigor (Mandatorio)
 ├── 00_Backlog_Estrategico.md          <- Siempre en raíz. Gestión de scope.
@@ -69,10 +56,9 @@ docs-fwbaraldi/
 ```
 
 ### Reglas de almacenamiento
-- **Anti-Chat Only & Zero-Leakage:** Todo hito debe materializarse en `docs-fwbaraldi/` (nunca solo en chat, raíz ni `scratch/`). Si falta destino explícito, preguntar antes de escribir.
+- **Anti-Chat Only & Zero-Leakage:** Todo hito debe materializarse en `docs-fwbaraldi/` (nunca solo en chat, raíz ni temporales).
 - **Zero-Copy & Ley de Ejemplo:** No copiar archivos internos del motor a `docs-fwbaraldi/`. Tratar tablas de ejemplo como formato ilustrativo; generar contenido 100% original leyendo etapas previas.
 - **Bitácora mensual (`docs-fwbaraldi/informes/REGISTRO_TAREAS_YYYY-MM.md`):** Registrar en el mismo turno cada tarea ejecutada con fecha, categoría, descripción e impacto de negocio en proyectos con seguimiento/facturación mensual.
-- **Aduana UI:** Toda vista nueva o editada pasa por `ui-check.js --preflight`, Triple Aduana (`showroom.html` + `DESIGN.md` + `VOICE.md` + CSS global), límite de 350 líneas, validación `ui-check.js` y `Data-to-UI Lineage` de 5 eslabones.
 
 ---
 
@@ -82,13 +68,13 @@ Registrar proactivamente ideas laterales fuera de la etapa actual en `docs-fwbar
 
 ---
 
-## 5. Leyes de respiro e higiene visual (Density Rules)
+## 5. Leyes de respiro, privacidad y NDA Filter
 
 1. **Respiro del dato:** Dejar aire suficiente alrededor de textos y métricas.
 2. **Anti-caja repetitiva:** Evitar contenedores anidados innecesarios; priorizar jerarquía tipográfica.
 3. **Humanización de información:** Nunca mostrar UUIDs crudos ni timestamps ISO sin formatear al usuario final.
 4. **Jerarquía de acción:** En tablas y dashboards, mostrar el **dato** primero y la **acción** subordinada.
-5. **NDA Filter:** En casos de estudio o divulgación pública, proteger secretos comerciales y redondear métricas sensibles.
+5. **NDA Filter (confidencialidad comercial):** En artículos, casos de estudio o divulgación pública, prohibido revelar secretos tácticos del cliente, keywords exactas de ataque, nombres propios de ex-clientes o competidores, o prácticas internas de contra-ingeniería; redondear métricas sensibles y mantener los detalles estratégicos exclusivamente en `docs-fwbaraldi/`.
 
 ---
 
@@ -105,12 +91,12 @@ Registrar proactivamente ideas laterales fuera de la etapa actual en `docs-fwbar
 
 ---
 
-## Checklist pre-entrega
+## Checklist pre-entrega documental
 
 - [ ] `CHANGELOG.md` y archivos core sincronizados si hubo cambio de versión del framework.
 - [ ] Nombres semánticos en `docs-fwbaraldi/` respetando UTF-8 puro (sin BOM), Sentence case y cero guiones largos.
 - [ ] Backlog actualizado si surgieron ideas fuera de alcance y carpeta externa respetada en solo lectura.
-- [ ] Gobernanza por Blast Radius respetada y, si se tocó UI/datos, `ui-check.js` en `PASS`, 5 eslabones verificados y enlace al Showroom entregado.
+- [ ] En publicaciones/casos de estudio, verificado el NDA Filter sin datos confidenciales ni nombres de terceros.
 
 ---
-*Framework Baraldi v2.36.0 · Core Guardrails*
+*Framework Baraldi v3.0.0 · Core Guardrails*

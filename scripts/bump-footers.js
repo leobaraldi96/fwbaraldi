@@ -38,10 +38,10 @@ for (const file of files) {
   const original = content;
 
   // Replace versions safely in UTF-8
-  content = content.replace(/v2\.(26|27|28|29|30|31|32|33|34|35)\.\d+/g, `v${targetVersion}`);
-  content = content.replace(/version:\s*"2\.(26|27|28|29|30|31|32|33|34|35)\.\d+"/g, `version: "${targetVersion}"`);
-  content = content.replace(/version-2\.(26|27|28|29|30|31|32|33|34|35)\.\d+-blue/g, `version-${targetVersion}-blue`);
-  content = content.replace(/instalaci%C3%B3n-v2(?:26|27|28|29|30|31|32|33|34|35)\d/g, `instalaci%C3%B3n-v${targetVersion.replace(/\./g, '')}`);
+  content = content.replace(/v2\.(26|27|28|29|30|31|32|33|34|35|36)\.\d+/g, `v${targetVersion}`);
+  content = content.replace(/version:\s*"2\.(26|27|28|29|30|31|32|33|34|35|36)\.\d+"/g, `version: "${targetVersion}"`);
+  content = content.replace(/version-2\.(26|27|28|29|30|31|32|33|34|35|36)\.\d+-blue/g, `version-${targetVersion}-blue`);
+  content = content.replace(/instalaci%C3%B3n-v2(?:26|27|28|29|30|31|32|33|34|35|36)\d/g, `instalaci%C3%B3n-v${targetVersion.replace(/\./g, '')}`);
 
   if (content !== original) {
     fs.writeFileSync(file, content, 'utf8');

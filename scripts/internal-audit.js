@@ -226,7 +226,7 @@ allSkillMdFiles.forEach(filePath => {
         reportIssue(`Guiones largos prohibidos (em-dash / en-dash) detectados en ${relPath}`);
         subFileIssues++;
     }
-    if (/2\.(28|29|30|31|32|33|34|35)\.\d+/.test(content)) {
+    if (/2\.(28|29|30|31|32|33|34|35|36)\.\d+/.test(content)) {
         reportIssue(`Versión desactualizada detectada en ${relPath} (se esperaba ${currentVersion})`);
         subFileIssues++;
     }
@@ -260,7 +260,7 @@ rootMdFiles.forEach(filePath => {
         reportIssue(`Archivo de raíz '${fileName}' no incluye la versión actual (${currentVersion})`);
         rootFileIssues++;
     }
-    if ((/v2\.(26|27|28|29|30|31|32|33|34|35)\.\d+/.test(content)) && fileName !== 'README.md') {
+    if ((/v2\.(26|27|28|29|30|31|32|33|34|35|36)\.\d+/.test(content)) && fileName !== 'README.md') {
         reportIssue(`Archivo de raíz '${fileName}' contiene referencias a versiones obsoletas`);
         rootFileIssues++;
     }
@@ -268,6 +268,92 @@ rootMdFiles.forEach(filePath => {
 
 if (rootFileIssues === 0) {
     reportSuccess(`${rootMdFiles.length} archivos Markdown de la raíz sincronizados en v${currentVersion}`);
+}
+
+// 7. Integridad real del árbol de repositorio en README.md
+console.log(chalk.yellow('\n🌲 Auditando integridad del árbol en README.md...'));
+const expectedCoreDirs = [
+    '00_core_guardrails/',
+    '00_project_health_audit/',
+    '00_skill_evaluation/',
+    '00_system_awareness/'
+];
+const expectedMethodDirs = [
+    '01_problem_framing/',
+    '02_system_analysis/',
+    '03_product_logic/',
+    '04_information_architecture/',
+    '05_interaction_design_ux/',
+    '06_visual_design_ui/',
+    '07_handover_qa/',
+    '08_continuous_discovery_telemetry/'
+];
+
+let readmeTreeIssues = 0;
+for (const dirName of [...expectedCoreDirs, ...expectedMethodDirs]) {
+    if (!readme.includes(dirName)) {
+        reportIssue(`Falta el directorio '${dirName}' en el árbol de README.md`);
+        readmeTreeIssues++;
+    }
+}
+const corruptTreeLines = readme.split(/\r?\n/).filter(l => /[├└]──\s{2,}/.test(l));
+if (corruptTreeLines.length > 0) {
+    reportIssue(`Se detectaron ${corruptTreeLines.length} líneas de árbol corruptas en README.md`);
+    readmeTreeIssues++;
+}
+if (readmeTreeIssues === 0) {
+    reportSuccess(`Árbol de README.md íntegro (4 carpetas core y 8 etapas metodológicas)`);
+}
+
+// 8. Blindaje anti-poda de los 28 momentos y plantillas maestras
+console.log(chalk.yellow('\n🛡️  Auditando integridad de los 28 momentos y plantillas maestras...'));
+const expectedMomentCounts = {
+    '01_problem_framing': 5,
+    '02_system_analysis': 4,
+    '03_product_logic': 3,
+    '04_information_architecture': 4,
+    '05_interaction_design_ux': 3,
+    '06_visual_design_ui': 5,
+    '07_handover_qa': 4
+};
+let totalMomentos = 0;
+let templateIssues = 0;
+
+for (const [stageDir, expectedCount] of Object.entries(expectedMomentCounts)) {
+    const subDir = path.join(methodologyDir, stageDir, 'skills');
+    const momentoFiles = fs.existsSync(subDir)
+        ? fs.readdirSync(subDir).filter(f => f.startsWith('momento_') && f.endsWith('.md'))
+        : [];
+    if (momentoFiles.length !== expectedCount) {
+        reportIssue(`Etapa ${stageDir}: se esperaban ${expectedCount} archivos momento_*.md y hay ${momentoFiles.length}`);
+        templateIssues++;
+    }
+    for (const mf of momentoFiles) {
+        const linesCount = fs.readFileSync(path.join(subDir, mf), 'utf8').split(/\r?\n/).length;
+        if (linesCount < 20) {
+            reportIssue(`Archivo ${stageDir}/skills/${mf} tiene solo ${linesCount} líneas (posible poda indebida)`);
+            templateIssues++;
+        }
+    }
+    totalMomentos += momentoFiles.length;
+}
+
+const designMomentPath = path.join(methodologyDir, '06_visual_design_ui', 'skills', 'momento_3_design_md_generation.md');
+const designMomentText = fs.existsSync(designMomentPath) ? fs.readFileSync(designMomentPath, 'utf8') : '';
+if (!designMomentText.includes('framework_sync:') || !designMomentText.includes('## 10. Agent Prompt Guide')) {
+    reportIssue(`Falta plantilla YAML/Prompt Guide en 06_visual_design_ui/skills/momento_3_design_md_generation.md`);
+    templateIssues++;
+}
+
+const voiceMomentPath = path.join(methodologyDir, '05_interaction_design_ux', 'skills', 'momento_1_voice_tone.md');
+const voiceMomentText = fs.existsSync(voiceMomentPath) ? fs.readFileSync(voiceMomentPath, 'utf8') : '';
+if (!voiceMomentText.includes('# VOICE.md - Fuente de Verdad de Contenido')) {
+    reportIssue(`Falta plantilla maestra de VOICE.md en 05_interaction_design_ux/skills/momento_1_voice_tone.md`);
+    templateIssues++;
+}
+
+if (templateIssues === 0) {
+    reportSuccess(`Blindaje anti-poda verificado (${totalMomentos}/28 momentos y plantillas maestras DESIGN.md / VOICE.md intactas)`);
 }
 
 console.log('\n------------------------------------------------');

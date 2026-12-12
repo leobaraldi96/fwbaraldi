@@ -6,7 +6,7 @@ description: >
   Crea el contrato visual para la implementación agéntica (DESIGN.md) y el Showroom vivo (showroom.html).
 keywords: visual design, ui, tokens, design system, design.md, showroom.html, css variables.
 status: operational
-version: "2.36.0"
+version: "3.0.0"
 ---
 
 # Etapa 06 - Visual design (UI)
@@ -105,6 +105,7 @@ El Agente debe **bloquear** el proceso si detecta:
 - **Siempre** prepara el terreno para la sincronización 1:1 con Figma (API Sync).
 - **Siempre** documenta las reglas de redondeo, sombras, elevación y ecualización entre módulos en las especificaciones.
 - **Siempre** en proyectos comenzados (Retrofit), detecta y solicita al usuario indicarte una o más "vistas semilla de referencia" (código de componentes ya aprobados) para autocompletar los tokens y estilos base de `DESIGN.md` de forma precisa y evitar discrepancias.
+- **Siempre** construye toda estructura UI cumpliendo **Core Web Vitals desde la primera entrega** (CLS = 0 y LCP optimizado): declarar `width` y `height` explícitos acordes al aspect-ratio real en cada `<img>`, `alt` descriptivo, `decoding="async"` (`fetchpriority="high"` sin `loading="lazy"` en imagen hero LCP) y assets optimizados en WebP/SVG.
 
 ---
 
@@ -134,4 +135,4 @@ En la fase visual, el Agente actúa como un **director de arte** que educa el oj
 *   **Decisión compartida:** Nunca entregar un diseño finalizado sin haber transitado los hitos de decisión con el humano.
 
 ---
-*Framework Baraldi v2.36.0 · skills/methodology/06_visual_design_ui/SKILL.md*
+*Framework Baraldi v3.0.0 · skills/methodology/06_visual_design_ui/SKILL.md*

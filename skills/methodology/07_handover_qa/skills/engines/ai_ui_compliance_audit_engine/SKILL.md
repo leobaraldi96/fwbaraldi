@@ -5,7 +5,7 @@ description: >
   para validar que el código de UI generado por IA respeta estrictamente el sistema de diseño (tokens),
   las affordances de interacción, la performance base y no introduce alucinaciones visuales ni comentarios basura.
 keywords: ai-coding, compliance, linter, design-tokens, ui-engineering, feedback-loop, qa, anti-slop, delivery-gate
-version: "2.36.0"
+version: "3.0.0"
 ---
 
 # Protocolo de auditoría de cumplimiento de UI generada por IA y Delivery Gate
@@ -89,4 +89,4 @@ Para eliminar el sesgo de auto-confirmación donde la IA cree haber respetado la
 - **SIEMPRE** ejecuta el **Delivery Gate** antes de entregar código de UI al usuario.
 
 ---
-*Framework Baraldi v2.36.0 · Engine de Auditoría AI & Delivery Gate*
+*Framework Baraldi v3.0.0 · Engine de Auditoría AI & Delivery Gate*

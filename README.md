@@ -1,6 +1,6 @@
 # Framework Baraldi (FWB) 🤖⚡
 
-![Version](https://img.shields.io/badge/version-2.36.0-blue) ![Status](https://img.shields.io/badge/status-active-success) ![License](https://img.shields.io/badge/license-MIT-yellow) ![Memory](https://img.shields.io/badge/memory-Engram--v1.20.0-orange) ![Type](https://img.shields.io/badge/type-Agentic--Orchestrator-blueviolet)
+![Version](https://img.shields.io/badge/version-3.0.0-blue) ![Status](https://img.shields.io/badge/status-active-success) ![License](https://img.shields.io/badge/license-MIT-yellow) ![Memory](https://img.shields.io/badge/memory-Engram--v1.20.0-orange) ![Type](https://img.shields.io/badge/type-Agentic--Orchestrator-blueviolet)
 
 > [!NOTE]
 > **¿Hola, no entendés un carajo de lo que hay acá?** 👉 **[¡Siga por aquí! (Guía de bienvenida fácil para humanos)](./NO_ENTIENDO_NADA.md)** 🚀
@@ -8,6 +8,13 @@
 > [!TIP]
 > **¿Solo querés validar una idea, landing o MVP este fin de semana?**
 > Usá la **Ruta Express (`/fwb-lean`)**: 15 minutos antes de programar. (1) 3 preguntas en `01_Brief_Express.md`, (2) contratos mínimos (`DESIGN.md` + `VOICE.md`, apagando el resto) y (3) directo a construir con `ui-check.js` y Tailwind v4+ activos. Si el proyecto crece, escalás a Standard o Enterprise sin tirar nada.
+
+> [!IMPORTANT]
+> **Qué trae la versión 3.0.0 (Lean Core para modelos actuales):**
+> 1. **Arranque adaptativo y SSOT desduplicado:** `SKILL.md` pasa a ser un router liviano y `00_boot/context.md` centraliza las reglas operativas sin repetirlas en múltiples capas ni bloquear el inicio con consultas de red a GitHub (Panel de Reingreso al retomar en frío; ejecución directa ante órdenes puntuales; eliminación de `00_kalman_guardrail` y `00_operational_hygiene`).
+> 2. **100% de profundidad metodológica bajo demanda (Zero-Pruning):** se preservan íntegras las 8 etapas, sus 28 momentos con plantillas ejecutables (YAML de `DESIGN.md`, `VOICE.md`, JSON `i18n`, diagramas Mermaid) y los 17 protocolos de Toolbox cargados *just-in-time*.
+> 3. **Memoria Harness² corregida y sin colisiones:** `~/.fwbaraldi/user_harness.md` actúa como fuente primaria de preferencias personales transversales (`topic_key: "harness/<slug-unico>"`), separada de las decisiones de dominio por proyecto en Engram (`scope: "project"`).
+> 4. **UI Gatekeeper con Core Web Vitals y blindaje de auditoría:** `scripts/ui-check.js` suma validación automática de `width`, `height` y `alt` en etiquetas `<img>` (`CWV_IMG_DIMENSIONS` / `CWV_IMG_ALT`), y `scripts/internal-audit.js` blinda mecánicamente la integridad del árbol del repositorio y de los 28 momentos.
 
 > **AI-Augmented System Product Design**
 >
@@ -80,7 +87,7 @@ Ninguno de los frameworks anteriores tiene estas características juntas:
 10. **Proactividad de Soporte**: El sistema propone proactivamente formatos de alta fidelidad (Landings/Dashboards HTML) cuando la densidad de datos lo requiere, eliminando la pasividad del agente.
 11. **Contratos Vivos de Soberanía (`DESIGN`, `VOICE`, `BUSINESS`, `SECURITY`, `LEGAL`, `UX`, `KNOWLEDGE`)**: El framework genera archivos de "Fuente de Verdad" diseñados específicamente para ser leídos por humanos y otras IAs, garantizando que el diseño, negocio, seguridad y soporte se mantengan blindados e inmutables.
 12. **Arsenal de Toolbox (17 Protocolos)**: Protocolos estratégicos modulares de alta densidad para slicing de epics, triaje de issues, pricing, data-driven design, auditoría Web Vitals en vivo y compilación de conocimiento de producto.
-13. **Verificación de Versión Proactiva (v2.36.0)**: El Framework verifica automáticamente tu versión local contra el repositorio oficial para asegurar que el motor metodológico esté siempre al día.
+13. **Verificación de versión bajo demanda (v3.0.0)**: El comando `/fwb-upgrade` y el CLI permiten verificar actualizaciones contra el repositorio oficial sin bloquear ni meter latencia en el arranque diario.
 14. **Arquitectura Just-in-Time (JIT) & Prompt Caching**: Carga bajo demanda estricta de metodologías y protocolos, reduciendo hasta un 85% el consumo de tokens y acelerando la inferencia en LLMs avanzados (Gemini, Claude, GPT-4) sin saturación de contexto (*Context Rot*).
 15. **Sintaxis XML Estricta para Guardrails**: Restricciones y mandatos de comportamiento estructurados semánticamente en etiquetas XML para máxima adherencia en Claude y Gemini.
 16. **Onboarding Adaptativo (Greenfield vs In-flight)**: Detección automática al inicializar (`/init`) para guiar a proyectos desde cero con preguntas clave o auditar código existente para extraer `DESIGN.md` y arquitectura.
@@ -131,15 +138,15 @@ A diferencia del pasado donde te perdías el contexto entre chats, el Agente uti
 |---|---|---|
 | `mem_current_project` | Detecta el slug de proyecto activo y el contexto de git. | **Primero al iniciar sesión** para fijar la memoria sin ambigüedad. |
 | `mem_context` | Trae el contexto reciente del proyecto activo. | Se usa al iniciar la IDE para saber en qué quedamos. |
-| `mem_search` | Búsqueda Full-Text (BM25) sobre actas y hallazgos. | *"Buscá qué decidimos sobre la arquitectura"* (soporta `all_projects=true`). |
+| `mem_search` | Búsqueda Full-Text (BM25) sobre actas y hallazgos. | *"Buscá qué decidimos sobre la arquitectura"* (filtrando por proyecto o `scope`). |
 | `mem_save` | Guarda una observación estructurada (Decisión, Riesgo). | La IA lo lanza al finalizar cada hito crucial para crear actas. |
 | `mem_review` | **Audita vigencia de hipótesis** (`review_after`). | Para revalidar decisiones o supuestos estratégicos vencidos. |
 | `mem_judge` | Registra veredictos sobre conflictos de memoria detectados. | Resuelve contradicciones entre decisiones pasadas y nuevas. |
-| `mem_compare` | Compara semánticamente dos memorias y graba la relación. | Clasifica relaciones (`supersedes`, `conflicts_with`, `compatible`). |
+| `mem_compare` | Compara semánticamente dos memorias y graba la relación. | Clasifica similitudes o contradicciones entre memorias. |
 | `mem_update` | Actualiza una observación existente por ID. | Para corregir o ampliar decisiones o descubrimientos previos. |
 | `mem_timeline` | Muestra el contexto cronológico de un hallazgo. | Para entender qué pasó justo antes y después de una decisión. |
 | `mem_get_observation` | Obtiene el contenido completo de una memoria. | Cuando el resumen de búsqueda no es suficiente para decidir. |
-| `mem_session_summary`| Realiza un Volcado de Fin de Sesión. | **Obligatorio** antes de cerrar para consolidar aprendizajes. |
+| `mem_session_summary`| Realiza un Volcado de Fin de Sesión. | Al cerrar hitos relevantes para consolidar decisiones de dominio. |
 | `mem_capture_passive`| Extrae aprendizajes de secciones de texto. | Escanea secciones `## Key Learnings:` y guarda cada punto. |
 | `mem_suggest_topic_key`| Sugiere una clave estable para el tema. | Evita duplicados al actualizar temas evolutivos. |
 | `mem_save_prompt` | Guarda lo que el usuario preguntó literalmente. | Registra la intención original detrás de los cambios. |
@@ -206,7 +213,7 @@ Si prefieres respaldar tus archivos manualmente:
 > [!NOTE]
 > ### 🔒 Robustez y Estabilidad (v1.20.0+)
 > El Framework Baraldi ahora utiliza el motor **Engram v1.20.0**, que introduce mejoras críticas de arquitectura:
-> - **20 Herramientas MCP Nativas:** Protocolo integral con soporte para `mem_review` (ciclo de vida de hipótesis) y búsqueda transversal `all_projects: true`.
+> - **20 Herramientas MCP Nativas:** Protocolo integral con soporte para `mem_review` (ciclo de vida de hipótesis) y separación explícita por `scope: "project"` / `scope: "personal"` junto a `~/.fwbaraldi/user_harness.md` como fuente primaria de preferencias transversales.
 > - **Ranking Ponderado BM25:** Algoritmo optimizado sobre SQLite FTS5 que prioriza títulos, tags y topic_keys para máxima precisión de búsqueda.
 > - **Project Locking:** Mediante un archivo `.engram/config.json` mandatorio, puedes forzar un nombre de proyecto único, eliminando definitivamente la fragmentación de la memoria (Project Drift).
 > - **Windows Hardening:** Optimización específica para entornos PowerShell y Git Bash, garantizando que la memoria nunca se bloquee.
@@ -217,9 +224,9 @@ A nivel de infraestructura (LLM Ops), el Framework Baraldi maximiza el rendimien
 
 | Métrica | Valor | Estado |
 |---|---|---|
-| **Eficiencia Actual (v2.36.0)** | **96.50%** | 🟢 Full Release (08/08 Etapas + 17 Protocolos) |
-| **Boot Footprint SSOT (`npm run benchmark`)** | **~10.877 tokens** | 🟢 **-57.7%** vs. baseline anterior (~25.716 tokens) |
-| **UI Gatekeeper v3 Recall (`npm run benchmark`)** | **100% (10/10)** | 🟢 **0%** falsos positivos (8/8 tests en `npm test`) |
+| **Eficiencia Actual (v3.0.0)** | **96.50%** | 🟢 Full Release (08/08 Etapas + 17 Protocolos) |
+| **Boot Footprint SSOT (`npm run benchmark`)** | **~6.516 tokens** | 🟢 **-74.7%** vs. baseline anterior (~25.716 tokens) |
+| **UI Gatekeeper v3 Recall (`npm run benchmark`)** | **100% (10/10)** | 🟢 **0%** falsos positivos (9/9 tests en `npm test`) |
 | **Engram Engine** | **v1.20.0** | 🟢 20 MCP Tools & BM25 Ranking |
 
 *Aclaración Técnica: Al cargar en memoria viva solo los hallazgos estrictamente necesarios para la toma de decisión del momento, reducimos el ruido contextual, manteniendo la IA enfocada, rápida y económicamente viable.*
@@ -245,7 +252,7 @@ Si sos un modelo de IA o estás configurando un agente, **LEER PRIMERO:**
 
 ---
 
-## 🧰 El Arsenal de Élite (v2.36.0 - 17 Protocolos)
+## 🧰 El Arsenal de Élite (v3.0.0 - 17 Protocolos)
 
 La Toolbox del Framework Baraldi no es una simple carpeta de utilidades; es un conjunto de **17 protocolos de alto impacto** diseñados para resolver situaciones críticas de producto, negocio y política organizacional.
 
@@ -281,22 +288,20 @@ fwbaraldi/
 │   └── onboarding_and_retrofit.md          ← Calibración /fwb-init y protocolo Retrofit (bajo demanda)
 ├── skills/
 │   ├── core/                               ← Consciencia del Framework (Reglas de Inmunidad)
-│   │   ├── 00_core_guardrails/             ← Barandas de contención y disciplina
-│   │   ├── 00_kalman_guardrail/            ← Calibración agéntica y control de deriva
-│   │   ├── 00_operational_hygiene/         ← Protocolos de ramas y handoff
+│   │   ├── 00_core_guardrails/             ← Barandas de contención y disciplina documental
 │   │   ├── 00_project_health_audit/        ← Framework Doctor (Auditoría de salud)
 │   │   ├── 00_skill_evaluation/            ← Skill Judge (Filtro de calidad)
-│   │   └── 00_system_awareness/            ← Consciencia Sistémica y Memoria (v2.36.0)
+│   │   └── 00_system_awareness/            ← Consciencia Sistémica y Memoria (v3.0.0)
 │   │
 │   ├── methodology/                        ← El núcleo del proceso (End-to-End)
-│   │   ├── 01_problem_framing/             ← Hardened v2.36.0
-│   │   ├── 02_system_analysis/             ← Hardened v2.36.0
-│   │   ├── 03_product_logic/               ← Hardened v2.36.0
-│   │   ├── 04_information_architecture/    ← Hardened v2.36.0
-│   │   ├── 05_interaction_design_ux/       ← Hardened v2.36.0
-│   │   ├── 06_visual_design_ui/            ← Hardened v2.36.0
-│   │   ├── 07_handover_qa/                 ← Hardened v2.36.0
-│   │   └── 08_continuous_discovery_telemetry/ ← Telemetría y Data UX v2.36.0
+│   │   ├── 01_problem_framing/             ← Hardened v3.0.0
+│   │   ├── 02_system_analysis/             ← Hardened v3.0.0
+│   │   ├── 03_product_logic/               ← Hardened v3.0.0
+│   │   ├── 04_information_architecture/    ← Hardened v3.0.0
+│   │   ├── 05_interaction_design_ux/       ← Hardened v3.0.0
+│   │   ├── 06_visual_design_ui/            ← Hardened v3.0.0
+│   │   ├── 07_handover_qa/                 ← Hardened v3.0.0
+│   │   └── 08_continuous_discovery_telemetry/ ← Telemetría y Data UX v3.0.0
 │   │
 │   └── toolbox/                            ← Tu arsenal estratégico (17 Protocolos)
 │       ├── advanced_prioritization_protocol/
@@ -342,18 +347,18 @@ fwbaraldi/
 │   ├── internal-audit.js                   ← Guardián de Integridad, UTF-8, Secretos y Versiones
 │   ├── restore.js                          ← Asistente de Restauración de Memoria
 │   ├── sanitize-emojis.js                  ← Higiene de codificación UTF-8
-│   ├── ui-check.js                         ← Linter determinista v3 (TW4+ default, supremacía CSS, --preflight, --hook, DESIGN.md YAML)
+│   ├── ui-check.js                         ← Linter determinista v3 (TW4+ default, supremacía CSS, gate CWV en <img>, --preflight, --hook, DESIGN.md YAML)
 │   └── ui-check.test.js                    ← Suite automatizada de tests unitarios (npm test)
 │
 ├── 00_Backlog_Estrategico.md               ← Hoja de ruta del propio Framework
-├── MAPA_DE_ARTEFACTOS.md                   ← Catálogo oficial de entregables (v2.36.0)
+├── MAPA_DE_ARTEFACTOS.md                   ← Catálogo oficial de entregables (v3.0.0)
 ├── SKILL.md                                ← Archivo maestro para Agentes IA
 └── README.md                               ← Este archivo
 ```
 
 ---
 
-## 🚀 Quick Start / Instalación (v2.36.0)
+## 🚀 Quick Start / Instalación (v3.0.0)
 
 > ⚠️ **IMPORTANTE:** A partir de la versión 2.28.0 (Modelo Cero-Copia), el Framework Baraldi opera como un **Único Orquestador Agéntico Global (`baraldi-framework`)**. Todas las etapas y la toolbox viven encapsuladas internamente para mantener limpio el entorno y evitar la fragmentación de habilidades.
 
@@ -450,4 +455,4 @@ El Framework Baraldi es el resultado de más de 25 años de experiencia en el di
 - 📧 **Email:** [leobaraldi96@gmail.com](mailto:leobaraldi96@gmail.com)
 
 ---
-*Framework Baraldi v2.36.0 · Desarrollado y mantenido por Leo Baraldi.*
+*Framework Baraldi v3.0.0 · Desarrollado y mantenido por Leo Baraldi.*

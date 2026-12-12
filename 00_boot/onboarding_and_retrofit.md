@@ -1,4 +1,4 @@
-# Framework Baraldi - Onboarding Adaptativo y Protocolo Retrofit (v2.36.0)
+# Framework Baraldi - Onboarding adaptativo y protocolo Retrofit (v3.0.0)
 
 > **Carga bajo demanda:** Cargar este archivo únicamente durante `/fwb-init`, al iniciar un proyecto sin memoria previa en Engram o al adoptar el framework sobre un codebase preexistente (`modo: retrofit`).
 
@@ -85,4 +85,4 @@ Pensada para validar una landing, prototipo o MVP en horas sin perder las barand
    - Si el MVP valida en producción y crece, cambiar el perfil en `docs-fwbaraldi/README.md` a **Standard** o **Enterprise** y completar los contratos faltantes sin tirar el código existente.
 
 ---
-*Framework Baraldi v2.36.0 · 00_boot/onboarding_and_retrofit.md*
+*Framework Baraldi v3.0.0 · 00_boot/onboarding_and_retrofit.md*

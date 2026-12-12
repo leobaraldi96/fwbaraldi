@@ -103,7 +103,7 @@ components:
 (Lista de colores: Nombre Descriptivo + Hex Code + Rol Funcional. Sin negros puros. Cada entrada en la prosa DEBE referenciar `{tokens.colors.primary}`, etc. Prohibido usar HEX planos aquí).
 
 ## 4. Typography Rules
-- **Display:** {tokens.typography.fonts.display} - Track-tight hierarchy.
+- **Display:** {tokens.typography.fonts.display} - Display hierarchy (espaciado nativo sin tracking-*).
 - **Body:** {tokens.typography.fonts.body} - Relaxed leading, 65ch max-width.
 - **Banned:** [Lista de tipografías prohibidas para este proyecto]
 

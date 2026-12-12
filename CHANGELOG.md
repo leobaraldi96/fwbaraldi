@@ -5,6 +5,24 @@ Todas las actualizaciones destacadas de este proyecto se documentarán en este a
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/), 
 y este proyecto se adhiere a [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-12
+
+### Lean Core, corrección de Engram, blindaje anti-poda y Gate CWV en `ui-check.js`
+- **Desduplicación y modernización del Core (`SKILL.md`, `00_boot/context.md`, `skills/core/`):**
+  - `SKILL.md` reducido a router liviano y `00_boot/context.md` consolidado como SSOT operativo con arranque adaptativo (Panel de Reingreso al retomar en frío; ejecución directa cuando hay orden puntual), sin bloqueo de red contra GitHub al iniciar y sin burocracia de chat antes de editar UI.
+  - Eliminados `skills/core/00_kalman_guardrail` (criterio Blast Radius integrado en `00_boot/context.md`) y `skills/core/00_operational_hygiene` (conocimiento base ya cubierto por modelos actuales, manteniendo la regla P0 de Git en `context.md`).
+  - Eliminado el mapeo manual de herramientas multi-host, model routing manual y directivas de Swarm del boot para evitar competir con la orquestación nativa del host, preservando *Fan-Out / QA Adversario / Propose-Probe-Compose* en formato conciso y agnóstico.
+- **Corrección de Engram y Harness² (`00_boot/context.md`, `00_system_awareness`, `scripts/install.js`):**
+  - Eliminada la referencia inexistente a `all_projects=true` en `mem_search`.
+  - Establecido `~/.fwbaraldi/user_harness.md` como fuente de verdad primaria de preferencias transversales (Anillo 2) y `topic_key: "harness/<slug-unico>"` al registrar en Engram para evitar colisiones dentro del mismo proyecto.
+  - Eliminada la gramática rígida de verbos y el formato forzado `What/Why/Where/Learned` en `00_system_awareness/SKILL.md`.
+- **Promoción de aprendizajes universales desde trinchera:**
+  - **Core Web Vitals desde el primer armado:** Incorporado en Etapa 06 y como Gate 14 en `scripts/ui-check.js` (`CWV_IMG_DIMENSIONS` y `CWV_IMG_ALT` sobre etiquetas `<img>`, con cobertura de tests en `scripts/ui-check.test.js`).
+  - **NDA Filter reforzado (`00_core_guardrails`):** Prohibición explícita de exponer secretos tácticos, keywords activas, nombres de ex-clientes o prácticas de contra-ingeniería en casos de estudio públicos.
+- **Preservación íntegra y blindaje anti-poda (`scripts/internal-audit.js`):**
+  - Preservados al 100% los 28 archivos `momento_*.md` y sus plantillas ejecutables (YAML de `DESIGN.md`, `VOICE.md`, JSON `i18n`, diagramas Mermaid) bajo carga *just-in-time*, corrigiendo `Track-tight` en `momento_3_design_md_generation.md` para alinearlo con la prohibición de `tracking-*`.
+  - Agregados checks mecánicos en `scripts/internal-audit.js` para validar la integridad del árbol de `README.md`, el conteo exacto de los 28 momentos y la presencia de plantillas maestras.
+
 ## [2.36.0] - 2026-12-07
 
 ### Live Browser QA & Web Vitals (Chrome DevTools MCP), Model Routing, Swarm-Ready y CLI `fwb`

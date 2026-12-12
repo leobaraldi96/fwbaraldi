@@ -40,4 +40,4 @@ El framework realiza llamadas externas únicamente en los siguientes casos de "S
 6.  **Auditoría Anti-Secretos y Entorno de Pruebas:** `scripts/evolve.js` y `scripts/internal-audit.js` escanean automáticamente patrones de API keys para prevenir fugas en el arnés personal o en las skills. En proyectos de producto, `templates/security_md.md` documenta explícitamente la cuenta oficial de pruebas E2E y la política de almacenamiento de media autorizada.
 
 ---
-*Framework Baraldi v2.36.0 · Transparencia y Ética Agéntica*
+*Framework Baraldi v3.0.0 · Transparencia y Ética Agéntica*

@@ -6,7 +6,7 @@ description: >
   en DOM (WCAG), errores de consola y red (404/500), cookies/memoria bajo demanda
   y fidelidad visual contra showroom.html y DESIGN.md.
 keywords: chrome-devtools, web-vitals, lcp, cls, inp, a11y, runtime-qa, browser-audit, showroom
-version: "2.36.0"
+version: "3.0.0"
 ---
 
 # Live Browser QA and Vitals Protocol (Chrome DevTools MCP)
@@ -60,4 +60,4 @@ Según lo que pida el usuario, ejecutar el módulo puntual o la auditoría compl
 - Persistir el resumen de hallazgos en Engram (`mem_save` con `topic_key: "qa-live-web-vitals"`).
 
 ---
-*Framework Baraldi v2.36.0 · skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md*
+*Framework Baraldi v3.0.0 · skills/toolbox/live_browser_qa_and_vitals_protocol/SKILL.md*

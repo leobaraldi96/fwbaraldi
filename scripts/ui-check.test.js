@@ -201,3 +201,26 @@ test('PASS en modo --preflight imprimiendo inventario CSS, layouts y vistas herm
         fs.rmSync(dir, { recursive: true, force: true });
     }
 });
+
+test('WARN en CWV_IMG_DIMENSIONS y CWV_IMG_ALT cuando falta width/height o alt en <img>, y limpio cuando cumple', async () => {
+    const dir = createTempProject({
+        'src/BadImg.tsx': `export function BadImg() { return <img src="/hero.webp" className="rounded-lg" />; }\n`,
+        'src/GoodImg.tsx': `export function GoodImg() { return <img src="/hero.webp" width={800} height={600} alt="Vista previa del producto" decoding="async" />; }\n`
+    });
+
+    const badLogs = [];
+    const goodLogs = [];
+    try {
+        const badCode = await runUiCheck(['src/BadImg.tsx'], { cwd: dir, log: (m) => badLogs.push(m) });
+        const goodCode = await runUiCheck(['src/GoodImg.tsx'], { cwd: dir, log: (m) => goodLogs.push(m) });
+        assert.equal(badCode, 0);
+        assert.equal(goodCode, 0);
+        const badOutput = badLogs.join('\n');
+        const goodOutput = goodLogs.join('\n');
+        assert.match(badOutput, /CWV_IMG_DIMENSIONS/);
+        assert.match(badOutput, /CWV_IMG_ALT/);
+        assert.doesNotMatch(goodOutput, /CWV_IMG_DIMENSIONS|CWV_IMG_ALT/);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});

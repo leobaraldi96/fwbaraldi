@@ -1,90 +1,47 @@
-# System Awareness Engine (v2.36.0)
+---
+name: system-awareness
+description: >
+  Orquestador de memoria sistémica y arquitectura de 3 anillos Harness²
+  (Core FWB, ~/.fwbaraldi/user_harness.md y Engram por proyecto).
+version: "3.0.0"
+---
+
+# System Awareness Engine (v3.0.0)
 # Framework Baraldi - Core Skill
 
-Este motor orquesta la **Consciencia Sistémica** y el **Arnés Recursivo (Harness²)** del framework, gestionando la memoria persistente de 20 herramientas (Engram v1.20.0), el archivo evolutivo personal (`~/.fwbaraldi/user_harness.md`) y las relaciones semánticas entre decisiones, hallazgos y artefactos. Su objetivo es eliminar la amnesia agéntica, garantizar que el framework aprenda continuamente del usuario en su propio entorno y mantener la trazabilidad total desde la Etapa 01 hasta la 08.
+Este motor organiza la persistencia entre sesiones mediante los **3 Anillos de Harness²** y **Engram**, evitando mezclar preferencias personales transversales con reglas específicas de un producto o cliente.
 
 ---
 
-## Arquitectura de 3 Anillos de Inteligencia (Harness² Recursion)
-
-El agente clasifica y separa rigurosamente todo conocimiento en tres anillos:
+## Arquitectura de 3 anillos (Harness² Recursion)
 
 | Anillo | Ámbito | Dónde vive | Qué almacena |
 | :--- | :--- | :--- | :--- |
-| **1. Arnés Base (Core FWB)** | Público / Universal | `skills/` del repositorio FWB | Metodología de 8 etapas, 16 protocolos y leyes universales agnósticas. |
-| **2. Arnés Evolutivo del Usuario (`User-Invariant`)** | Privado del Usuario (Cross-Project) | `~/.fwbaraldi/user_harness.md` + Engram (`scope: "personal"`, `topic_key: "harness/invariant-rule"`) | Preferencias técnicas/UX transversales del usuario y lecciones aprendidas de sus correcciones para no repetir errores en ningún proyecto futuro. |
+| **1. Arnés Base (Core FWB)** | Público / Universal | `skills/` del repositorio FWB | Metodología de 8 etapas, 17 protocolos y reglas universales agnósticas. |
+| **2. Arnés Evolutivo del Usuario (`User-Invariant`)** | Privado del Usuario (Cross-Project) | `~/.fwbaraldi/user_harness.md` (SSOT) + respaldo opcional en Engram (`scope: "personal"`, `topic_key: "harness/<slug-unico>"`) | Preferencias técnicas/UX transversales y lecciones aprendidas de correcciones del usuario para no repetir errores en ningún proyecto futuro. |
 | **3. Arnés de Dominio (`Domain Edit`)** | Local del Proyecto | `docs-fwbaraldi/` + Engram (`scope: "project"`) | Decisiones, tokens, modelo de datos y reglas exclusivas de ese cliente o producto puntual. |
 
 ---
 
-## Gramática de Relaciones (Verbos de Trazabilidad)
+## Protocolo operativo de memoria
 
-Al usar `mem_save`, `mem_compare` o realizar auditorías, el Agente DEBE clasificar la conexión entre la nueva información y la existente usando estos verbos:
+### 1. Carga de contexto
+- **Preferencias personales:** Leer `~/.fwbaraldi/user_harness.md` como fuente de verdad primaria de reglas transversales del usuario.
+- **Contexto de dominio del proyecto:** Ejecutar `mem_current_project()` para detectar el slug activo y `mem_context(project="[slug]")` para recuperar sesiones y decisiones previas de ese proyecto.
+- **Búsqueda en Engram:** Usar `mem_search(query="...", project="[slug]")` (o `scope="personal"` dentro del contexto correspondiente). No usar parámetros inexistentes como `all_projects`.
 
-| Relación | Uso Correcto | Ejemplo |
-| :--- | :--- | :--- |
-| **`scoped`** | Alineación directa con objetivos de la E01/E02. | "Feature X está `scoped` en el objetivo de retención". |
-| **`conflicts_with`** | Contradicción con una decisión previa o regla de negocio. | "El flujo Y `conflicts_with` la política de privacidad de la E04". |
-| **`supersedes`** | Reemplazo de una hipótesis previa por una más precisa. | "El Test A `supersedes` la hipótesis inicial de navegación". |
-| **`compatible`** | Refuerzo mutuo entre hallazgos de distintas etapas. | "El stack técnico es `compatible` con la carga de datos de la E02". |
-| **`related`** | Conexión temática sin dependencia directa. | "El diseño visual es `related` a la narrativa de marca". |
+### 2. Registro proactivo y Hot-Reflection
+- **Decisiones de proyecto (`scope: "project"`):** Guardar decisiones arquitectónicas, de negocio o de diseño con título descriptivo no vacío y `topic_key` específico (verificado con `mem_suggest_topic_key` cuando sea necesario).
+- **Gobernanza en subagentes (Fan-Out / Fan-In):** Los subagentes operan en modo lectura y **solo el orquestador principal** ejecuta `mem_save` y edita `user_harness.md` una vez consolidados los hallazgos.
+- **Corrección o preferencia transversal del usuario (*Hot-Reflection*):** En el mismo turno en que ocurre la corrección:
+  1. Registrar la regla en `~/.fwbaraldi/user_harness.md` (abstracta y agnóstica, sin contaminar con detalles privados del cliente).
+  2. Si se guarda en Engram (`scope: "personal"`), usar siempre un `topic_key` único por regla (`harness/<slug-unico>`, por ejemplo `harness/cwv-first`) para no sobrescribir aprendizajes previos dentro del mismo proyecto.
+- **Captura pasiva y auditoría:** Usar `mem_capture_passive` ante transcripciones extensas y `mem_judge` / `mem_compare` si hace falta contrastar decisiones que puedan contradecirse.
+- **Saneamiento anti-secretos:** Verificar que no existan API keys, contraseñas, tokens privados ni credenciales en texto plano antes de guardar en `user_harness.md` o en Engram.
 
----
-
-## Protocolo Operativo de Memoria y Evolución (Engram v1.20.0)
-
-### 1. Carga de Contexto e Inicio de Sesión
-- **SILENT:** Ejecutar `mem_current_project()` para detectar el slug activo.
-- **SYNC:** Llamar `mem_context(project="[slug]", limit=10)` y leer `~/.fwbaraldi/user_harness.md` (si existe) para inyectar las preferencias evolutivas del usuario desde el primer turno.
-- **SEARCH CONDICIONAL:** Buscar pendientes en la memoria (`mem_search("pendientes OR backlog")`) solo si `00_Backlog_Estrategico.md` no existe en disco.
-- **CROSS-PROJECT DISCOVERY:** Cuando se diseñe un patrón común o el usuario ejecute `/evolve`, ejecutar `mem_search(query="...", scope="personal")` o filtrar por `topic_key: "harness/invariant-rule"` para recuperar las lecciones invariantes acumuladas.
-
-### 2. Registro Proactivo y Experience Reflector (Durante la Sesión y Cierre)
-Usar `mem_save` proactivamente en los siguientes hitos:
-- Toma de decisión arquitectónica, de negocio o de diseño (`scope: "project"`).
-- Validación o refutación de una hipótesis (`scope: "project"`).
-- **Corrección o preferencia transversal del usuario (*Experience Reflector*):** Cuando el usuario corrige un comportamiento de la IA o establece un criterio que aplica a su forma general de trabajar, guardarlo como lección invariante en `mem_save(scope="personal", topic_key="harness/invariant-rule", type="learning")` y sincronizarlo en `~/.fwbaraldi/user_harness.md`.
-- **Taxonomía canónica (`mem_suggest_topic_key`):** Utilizar para mantener consistencia semántica sin inventar prefijos arbitrarios. Todo `mem_save` exige un título descriptivo no vacío (prohibido guardar observaciones sin título).
-- **Captura pasiva (`mem_capture_passive`):** Utilizar al procesar documentos extensos o transcripciones del usuario para extraer aprendizajes clave.
-- **Saneamiento anti-secretos:** Antes de invocar `mem_save`, `mem_save_prompt` o editar `user_harness.md`, verificar que no existan API keys, contraseñas, tokens privados ni secretos reales en texto plano.
-
-**Formato Mandatorio (What/Why/Where/Learned):**
-```text
-**What**: [descripción concisa]
-**Why**: [razón estratégica o corrección del usuario]
-**Where**: [etapa/archivo afectado o "Transversal (User Harness)"]
-**Learned**: [regla invariante o insight respaldado por evidencia]
-```
-
-### 3. Juicio Semántico y Auditoría de Vigencia (`mem_judge` & `mem_compare`)
-- **Evaluación de contradicciones (`mem_judge` / `mem_compare`):** Al iniciar auditorías (`00_project_health_audit`) o etapas avanzadas (E05/E06), evaluar si las decisiones recientes entran en conflicto (`conflicts_with`) o reemplazan (`supersedes`) hipótesis previas.
-- **Gobernanza en Subagentes (Fan-Out / Fan-In):** Cuando se desplieguen subagentes en paralelo (`invoke_subagent`), los subagentes operan en modo lectura y **solo el Orquestador Principal** ejecuta `mem_save` y edita `user_harness.md` una vez consolidados los hallazgos.
-
-### 4. Sincronización Atómica (Cierre de Sesión)
-- **MANDATORIO:** Ejecutar el *Experience Reflector* (separando *Domain Edits* de *User-Invariant Edits*) y llamar a `mem_session_summary()` antes de cerrar.
-- **ORDEN:** 1. Guardar memorias de dominio e invariantes -> 2. Resumen de sesión -> 3. Mensaje humano final.
-
-### 5. Salvaguarda de Memoria y Arnés Personal (Formateo y Migración)
-- **Detección Activa:** Si el usuario comenta que formateará su equipo o migrará a otra computadora, orientarlo a ejecutar `fwbaraldi backup`, el cual respalda tanto la base SQLite de Engram (`~/.engram`) como su Arnés Evolutivo Personal (`~/.fwbaraldi/user_harness.md`).
-- **Restauración:** Guiarlo para usar `fwbaraldi restore -f "<backup.zip>"` en el nuevo entorno.
+### 3. Cierre y respaldo
+- Al cerrar hitos o sesiones relevantes, guardar el resumen de dominio con `mem_session_summary()` y mantener sincronizado `docs-fwbaraldi/00_Backlog_Estrategico.md`.
+- Ante formateo o cambio de máquina, recordar los comandos `fwbaraldi backup` y `fwbaraldi restore -f "<backup.zip>"` para respaldar `~/.engram` y `~/.fwbaraldi/user_harness.md`.
 
 ---
-
-## Mandatos de Consciencia (ALWAYS/NEVER)
-
-### ALWAYS:
-- **Separación de Anillos:** Distinguir siempre entre una regla del cliente/producto actual (*Domain Edit*) y una preferencia/aprendizaje transversal del usuario (*User-Invariant Edit*).
-- **Trazabilidad:** Conectar cada nueva feature con su origen en el Problem Framing (E01).
-- **Higiene Semántica:** Usar los verbos de relación (`scoped`, `supersedes`, etc.) en cada acta de decisión.
-- **Privacidad:** Censurar credenciales o secretos antes de guardar en Engram o en `user_harness.md`.
-
-### NEVER:
-- **Contaminación de Dominio:** Nunca guardes reglas específicas de la marca o negocio de un cliente dentro de `~/.fwbaraldi/user_harness.md`.
-- **Reduccionismo:** Nunca borres o resumas memorias antiguas para ahorrar tokens.
-- **Alucinación Histórica:** Si no encontrás algo en la memoria, decí "No lo recuerdo" en lugar de inventar una decisión previa.
-- **Duplicidad y Observaciones sin Título:** Nunca guardes el mismo hallazgo dos veces ni crees registros `mem_save` sin título descriptivo; usa `topic_key` para actualizar el conocimiento existente.
-- **Secretos en Memoria:** Nunca guardes API keys, contraseñas o credenciales reales en texto plano dentro de Engram ni en `user_harness.md`.
-
----
-
-*Framework Baraldi v2.36.0 · 00_system_awareness · Orquestador de Memoria Sistémica y Harness².*
+*Framework Baraldi v3.0.0 · 00_system_awareness · Memoria Sistémica y Harness².*

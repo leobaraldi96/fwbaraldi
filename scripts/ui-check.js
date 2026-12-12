@@ -314,7 +314,7 @@ function resolveTargetFiles(args, projectRoot) {
 
 export async function runUiCheck(args = [], options = {}) {
     const projectRoot = options.cwd || process.cwd();
-    const log = options.silent ? () => {} : console.log;
+    const log = typeof options.log === 'function' ? options.log : (options.silent ? () => {} : console.log);
 
     if (args.includes('--preflight')) {
         return runPreflight(projectRoot, log);
@@ -650,6 +650,38 @@ export async function runUiCheck(args = [], options = {}) {
                 }
             }
         });
+
+        // 14. Core Web Vitals Gate (<img> con width, height y alt explícitos)
+        const sanitizedForImg = lines
+            .map(l => (l.includes('fwb-ignore-line') ? '' : l))
+            .join('\n')
+            .replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, ' '))
+            .replace(/\{\/\*[\s\S]*?\*\/\}/g, m => m.replace(/[^\n]/g, ' '));
+        const imgTagRegex = /<img\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
+        let imgMatch;
+        while ((imgMatch = imgTagRegex.exec(sanitizedForImg)) !== null) {
+            const attrs = imgMatch[1] || '';
+            if (/\{\.\.\./.test(attrs)) continue;
+            const lineNum = sanitizedForImg.slice(0, imgMatch.index).split('\n').length;
+            const hasWidth = /\bwidth\s*=/i.test(attrs);
+            const hasHeight = /\bheight\s*=/i.test(attrs);
+            const hasAlt = /\balt\s*=/i.test(attrs);
+
+            if (!hasWidth || !hasHeight) {
+                fileWarnings.push({
+                    line: lineNum,
+                    rule: 'CWV_IMG_DIMENSIONS',
+                    msg: `Etiqueta <img> sin 'width' y 'height' explícitos (riesgo de CLS en Core Web Vitals).`
+                });
+            }
+            if (!hasAlt) {
+                fileWarnings.push({
+                    line: lineNum,
+                    rule: 'CWV_IMG_ALT',
+                    msg: `Etiqueta <img> sin atributo 'alt' descriptivo (A11y y SEO).`
+                });
+            }
+        }
 
         if (fileErrors.length === 0 && fileWarnings.length === 0) {
             log(chalk.green(`  ✅ [PASS] ${relPath} (${lines.length} líneas)`));

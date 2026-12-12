@@ -6,7 +6,7 @@ description: >
   diseña dashboards por rol y nivel de urgencia, y genera planes de acción priorizados
   para retroalimentar el Backlog Estratégico y la Etapa 01.
 keywords: continuous discovery, telemetría, analytics, data ux, dashboards, métricas, post-launch, feedback loop, data intelligence, etapa 8
-version: "2.36.0"
+version: "3.0.0"
 framework: Baraldi
 stage: "08"
 stage_name: "Continuous Discovery & Data Intelligence"
@@ -146,7 +146,7 @@ La IA vuelca las tareas aprobadas en las secciones correspondientes:
 - *Requisitos de negocio*
 
 > [!IMPORTANT]
-> **Aduana visual obligatoria en acciones de telemetría:** Si la acción correctiva derivada de los datos implica crear o modificar archivos de renderizado o páginas de error/sistema (ej. eliminar una redirección 301 y crear `404.php`, rediseñar un modal de checkout, corregir un flujo de error en `.php`/`.html`/`.jsx`), la IA **NO DEBE** tratarlo como un cambio técnico aislado de backend. Debe invocar obligatoriamente el **Universal UI Gatekeeper (`../../core/00_core_guardrails/SKILL.md`)** y leer `docs-fwbaraldi/DESIGN.md` y `docs-fwbaraldi/VOICE.md` para garantizar que la nueva plantilla herede 100% el ADN visual y de voz del proyecto.
+> **Aduana visual obligatoria en acciones de telemetría:** Si la acción correctiva derivada de los datos implica crear o modificar archivos de renderizado o páginas de error/sistema (ej. eliminar una redirección 301 y crear `404.php`, rediseñar un modal de checkout, corregir un flujo de error en `.php`/`.html`/`.jsx`), la IA **NO DEBE** tratarlo como un cambio técnico aislado de backend. Debe cumplir las reglas de UI de `../../../00_boot/context.md`, validar con `ui-check.js` y leer `docs-fwbaraldi/DESIGN.md` y `docs-fwbaraldi/VOICE.md` para garantizar que la nueva plantilla herede 100% el ADN visual y de voz del proyecto.
 
 ### 3. El salto a Etapa 01 (nuevo ciclo de producto)
 Si el diagnóstico revela que la propuesta de valor original no funcionó o se descubrió un nuevo segmento de usuarios, la IA propone formalmente:
@@ -203,4 +203,4 @@ Esta etapa se conecta bidireccionalmente con el arsenal estratégico de la Toolb
 
 ---
 
-*Framework Baraldi v2.36.0 · skills/methodology/08_continuous_discovery_telemetry/SKILL.md*
+*Framework Baraldi v3.0.0 · skills/methodology/08_continuous_discovery_telemetry/SKILL.md*
